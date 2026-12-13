@@ -1,0 +1,22 @@
+{
+  "id": "step.assembly",
+  "revision": 1,
+  "title": "Импорт STEP и ошибки конвертера LogSTEP",
+  "codes": [
+    "converter_error",
+    "missing_osd"
+  ],
+  "scope": "Экспорт сборки через audit_assembly.py с параметрами --export и --ch-all. Сверка дерева, файлов OSD и результатов CHMaker.",
+  "versions": [
+    "SprutCAM 19.10.0",
+    "SprutCAM 20.4.0"
+  ],
+  "explanation": "Узлы дерева, ссылки на модели и уникальные файлы OSD считаются отдельно. Несколько узлов могут ссылаться на одну деталь. Конвертер может записать ошибку в LogSTEP и всё же выдать читаемую сборку. Наличие всех файлов, на которые ссылается дерево, само по себе не подтверждает полноту переноса исходного STEP.",
+  "example": "В двух экспортах учебного endeffector.step получены 112 узлов, 34 уникальные модели и 34 построенных файла CH. Все модели прочитались. В LogSTEP остались две записи converter_error на строках 6 и 8. Аудит вернул код 2, а в отчёте проверки сборки осталось complete=false.",
+  "actions": [
+    "Сопоставьте counts.nodes, model_references, distinct_osd и present_osd. Для каждого missing_osd найдите ссылку Model и путь узла в nodes.",
+    "Отдельно проверьте errors, исходные строки LogSTEP и статус каждого результата ch. При коде 2 изучите полученный отчёт и укажите, какие проверки остались неполными.",
+    "Если нужен обмен с MCP, экспортируйте сборку с --exchange и передайте путь exchange_path в inspect_assembly. Сохраните исходные файлы и журналы локально."
+  ],
+  "verification": "https://github.com/Dizory/MachineMaker19-Research/pull/1#issuecomment-7675291985"
+}

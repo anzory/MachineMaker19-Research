@@ -1,0 +1,24 @@
+{
+  "id": "assembly.exchange",
+  "revision": 1,
+  "title": "Как читать результаты проверки сборки mm.assembly/1",
+  "codes": [
+    "MISSING_AT_EXPORT",
+    "FILE_NOT_FOUND",
+    "OSD_DIGEST_MISMATCH",
+    "MODEL_LINK"
+  ],
+  "scope": "Манифест mm.assembly/1 и отчёт mm.inspection/1 в MachineMakerMcp inspect_assembly и sprutmm assembly-info.",
+  "versions": [
+    "SprutCAM 19.10.0",
+    "SprutCAM 20.4.0"
+  ],
+  "explanation": "Манифест содержит дерево nodes и список уникальных моделей models. По ссылке model у каждого узла найдите соответствующий path в models. Статус относится к файлу и затрагивает все его вхождения. complete учитывает наличие моделей, успешное чтение OSD, диагностику и ошибки CHMaker. Значение ch=not_requested допустимо. Даже при complete=true форма оболочек, коллизии и движения требуют отдельных проверок.",
+  "example": "В контрольном манифесте три узла. Два из них ссылаются на одну отсутствующую модель. У неё один статус MISSING_AT_EXPORT и две записи missing_osd в диагностике. Оба инструмента возвращают complete=false и сохраняют оба вхождения.",
+  "actions": [
+    "Передайте путь к файлу *.mm.json. При ошибке структуры проверьте схему, связи дерева и относительные пути. При получении отчёта прочитайте diagnostics и статусы всех моделей.",
+    "MISSING_AT_EXPORT означает, что при экспорте SHA-256 не был записан из-за отсутствия файла. Восстановите файл и повторите экспорт. При FILE_NOT_FOUND проверьте размещение файлов относительно манифеста.",
+    "При OSD_DIGEST_MISMATCH сверьте содержимое с исходным экспортом. При MODEL_LINK проверьте путь на ссылки и точки повторного анализа. Сохраните дерево и отметьте все затронутые узлы."
+  ],
+  "verification": "https://github.com/Dizory/MachineMaker19-Research/blob/2091d035de6774e20b3c238aaa2abd0bf1c5dfc6/contracts/README.md"
+}
