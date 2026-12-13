@@ -4,6 +4,7 @@ from pathlib import Path
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 
 try:
     import numpy
@@ -12,6 +13,7 @@ except ModuleNotFoundError:
 
 if numpy is not None:
     import compare_assembly_geometry as comparison
+    import verify_surface_order as surface_order
     from verify_surface_order import permute
 
 
@@ -20,7 +22,7 @@ TETRA = (A, B, C, (0, 0, 1))
 FACES = ((0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3))
 
 
-def osd_primitives(*primitives, snap=False, matrix=None):
+def osd_primitives(*primitives, snap=False, matrix=None, decoration=b""):
     data = bytearray(105)
     marker = b"OpenGL stream file (version 2.00)"
     data[:len(marker)] = marker
@@ -31,6 +33,8 @@ def osd_primitives(*primitives, snap=False, matrix=None):
         data += struct.pack("<B6d", 8, 0, 0, 0, 0, 0, 1)
     for mode, points in primitives:
         data += struct.pack("<Bi", 0, mode)
+        if mode >= 4:
+            data += decoration
         for point in points:
             data += struct.pack("<B3f", 3, *point)
         data += b"\1"
@@ -64,6 +68,85 @@ class ComparisonTests(unittest.TestCase):
         self.assertIsNone(permute(original, original))
         with self.assertRaisesRegex(ValueError, "multiplicity"):
             permute(original, osd_primitives(second, first, first))
+
+    def test_tolerant_reorder_copies_only_original_surface_bytes(self):
+        first, second = (4, (A, B, C)), (5, (A, B, C, D))
+        lines = (1, (A, D))
+        decoration = struct.pack("<B3fB3f", 2, 0, 0, 1, 4, 1, 0, 0)
+        original = osd_primitives(first, lines, second, decoration=decoration)
+        snap = struct.pack("<B6d", 8, 0, 0, 0, 0, 0, 1)
+        line_offset = list(surface_order.spans(original))[0][1]
+        original = original[:line_offset] + snap + original[line_offset:]
+        expected = osd_primitives(second, lines, first, decoration=decoration)
+        line_offset = list(surface_order.spans(expected))[0][1]
+        expected = expected[:line_offset] + snap + expected[line_offset:]
+        noisy = (5, ((0.000125, 0, 0), B, C, D))
+        pattern = osd_primitives(noisy, first)
+        with self.assertRaisesRegex(ValueError, "multiplicity"):
+            permute(original, pattern, 0)
+        self.assertEqual(permute(original, pattern, 0.001), expected)
+        self.assertIsNone(permute(original, osd_primitives(first, noisy), 0.001))
+
+    def test_tolerant_matching_prefers_exact_duplicates(self):
+        first, second, noisy = [(4, ((x, 0, 0), B, C)) for x in (0, 1.5, 0.75)]
+        original = osd_primitives(first, first, second)
+        pattern = osd_primitives(noisy, first, first)
+        self.assertEqual(permute(original, pattern, 1), osd_primitives(second, first, first))
+        with self.assertRaisesRegex(ValueError, "count differs"):
+            permute(original, osd_primitives(first, noisy), 1)
+
+    def test_tolerant_matching_finds_unique_assignment_after_reassigning(self):
+        first, second, shared, exclusive = [(4, ((x, 0, 0), B, C)) for x in (0, 1.5, 0.75, -0.5)]
+        original = osd_primitives(first, second)
+        self.assertEqual(permute(original, osd_primitives(shared, exclusive), 1),
+                         osd_primitives(second, first))
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            permute(original, osd_primitives(shared, shared), 1)
+        with self.assertRaisesRegex(ValueError, "No one-to-one"):
+            permute(original, osd_primitives(exclusive, exclusive), 1)
+
+    def test_tolerant_matching_checks_mode_count_and_ordered_euclidean_distance(self):
+        original = osd_primitives((5, (A, B, C)))
+        for mode, points in ((4, (A, B, C)), (5, (A, B, C, D)), (5, (B, A, C)),
+                             (5, ((0.125, 0.125, 0), B, C))):
+            with self.subTest(mode=mode, points=points):
+                with self.assertRaisesRegex(ValueError, "within 0.125 mm"):
+                    permute(original, osd_primitives((mode, points)), 0.125)
+        boundary = osd_primitives((5, ((0.125, 0, 0), B, C)))
+        self.assertIsNone(permute(original, boundary, 0.125))
+
+    def test_tolerant_verify_unchanged_and_cli_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            left = self.make_report(base, "left", "left.osd")
+            right = self.make_report(base, "right", "right.osd")
+            args = ["verify_surface_order.py", str(left), str(right), "--machine-maker", str(base)]
+            with patch.object(surface_order, "rebuild") as rebuild:
+                a, b = comparison.matched_reports(left, right)
+                self.assertEqual(surface_order.verify(a, b, base, base, base, 0.125), [])
+                rebuild.assert_not_called()
+                with self.assertRaisesRegex(ValueError, "No changed"):
+                    surface_order.verify(a, b, base, base, base, 0)
+
+            for value in ("nan", "inf", "-1"):
+                with self.subTest(value=value), patch("sys.argv", args + [f"--tolerance-mm={value}"]), \
+                        patch("sys.stderr") as stderr, self.assertRaises(SystemExit) as result:
+                    surface_order.main()
+                self.assertEqual(result.exception.code, 1)
+                self.assertIn("finite and nonnegative", stderr.write.call_args.args[0])
+
+            first, second, shared = [(4, ((x, 0, 0), B, C)) for x in (0, 0.1875, 0.09375)]
+            left_osd, right_osd = left.parent / "left.osd", right.parent / "right.osd"
+            left_osd.write_bytes(osd_primitives(first, second))
+            for target, cause in ((osd_primitives(shared, shared), "Ambiguous"),
+                                  (osd_primitives(first, (4, (D, B, C))), "within 0.125 mm")):
+                right_osd.write_bytes(target)
+                with patch("sys.argv", args + ["--tolerance-mm=0.125"]), patch("sys.stderr") as stderr, \
+                        self.assertRaises(SystemExit) as result:
+                    surface_order.main()
+                self.assertEqual(result.exception.code, 1)
+                self.assertIn("/Items/1", stderr.write.call_args.args[0])
+                self.assertIn(cause, stderr.write.call_args.args[0])
 
     def test_ch_preset_and_header(self):
         data = bytearray(ch_hulls((TETRA, FACES)))
