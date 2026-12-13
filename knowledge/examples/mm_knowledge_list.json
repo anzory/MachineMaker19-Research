@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "81535d455b20fa839ee65c6b85d9294a1b62b366",
+  "topics": [
+    {
+      "id": "osd.no_primitives",
+      "revision": 1,
+      "title": "OSD v2 содержит только метаданные",
+      "codes": [
+        "OSD_NO_PRIMITIVES"
+      ]
+    }
+  ]
+}
