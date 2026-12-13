@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MachineMaker assembly exchange v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "units", "nodes", "models", "diagnostics"],
+  "properties": {
+    "schema": {"const": "mm.assembly/1"},
+    "units": {"enum": ["unknown", "mm"]},
+    "nodes": {"type": "array", "minItems": 1, "maxItems": 4096, "items": {"$ref": "#/$defs/node"}},
+    "models": {"type": "array", "maxItems": 512, "items": {"$ref": "#/$defs/model"}},
+    "diagnostics": {"type": "array", "items": {"$ref": "#/$defs/diagnostic"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^(/Items/(0|[1-9][0-9]*))*$"},
+    "path": {"type": "string", "pattern": "^(?!/)(?!.*//)(?!.*(?:^|/)\\.{1,2}/)[^:\\\\]+\\.[oO][sS][dD]$"},
+    "node": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "parent", "name", "model"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "parent": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/id"}]},
+        "name": {"type": ["string","null"]},
+        "model": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/path"}]}
+      }
+    },
+    "model": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "ch"],
+      "properties": {
+        "path": {"$ref": "#/$defs/path"},
+        "sha256": {"type": ["string","null"], "pattern": "^[a-f0-9]{64}$"},
+        "ch": {"enum": ["not_requested","ok","error"]}
+      }
+    },
+    "diagnostic": {
+      "type": "object", "additionalProperties": false,
+      "required": ["code","line"],
+      "properties": {
+        "code": {"type": "string","minLength": 1},
+        "line": {"type": ["integer","null"], "minimum": 1, "maximum": 2147483647}
+      }
+    }
+  }
+}

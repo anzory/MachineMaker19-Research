@@ -138,6 +138,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="existing tree JSON, or CAD with --export")
     parser.add_argument("--export", action="store_true", help="export a private copy of the CAD input")
+    parser.add_argument("--exchange", action="store_true", help="write a new <tree>.mm.json next to the tree")
     parser.add_argument("--machine-maker", type=Path, help="MachineMaker installation for native operations")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--ch", metavar="MODEL", action="append", help="build CH for a relative Model path")
@@ -174,6 +175,9 @@ def main(argv=None):
             work = Path(tempfile.mkdtemp(prefix="mm-ch-")).resolve()
             report["ch_work_dir"] = str(work)
             audit_ch(root, tree.parent, models, work, args.ch, report)
+        if args.exchange:
+            from assembly_exchange import write_exchange
+            report["exchange_path"] = write_exchange(tree, report, models, model_path)
     except (OSError, ValueError, RuntimeError, KeyError) as exc:
         report["errors"].append(dict(code="fatal", message=str(exc)))
         status = 1

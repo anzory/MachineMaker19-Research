@@ -1,0 +1,16 @@
+{
+  "schema": "mm.assembly/1",
+  "units": "unknown",
+  "nodes": [
+    {"id": "", "parent": null, "name": "Assembly", "model": null},
+    {"id": "/Items/0", "parent": "", "name": "Left", "model": "images/bracket.osd"},
+    {"id": "/Items/1", "parent": "", "name": "Right", "model": "images/bracket.osd"}
+  ],
+  "models": [
+    {"path": "images/bracket.osd", "sha256": null, "ch": "not_requested"}
+  ],
+  "diagnostics": [
+    {"code": "missing_osd", "line": null},
+    {"code": "missing_osd", "line": null}
+  ]
+}
