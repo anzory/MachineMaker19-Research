@@ -107,6 +107,22 @@ def verify(server, installation, manifest=None, library=False, endeffector=None)
 
             target.write_bytes(content)
             shutil.copyfile(working, root / "part.osd")
+            # MM-07: isolate the empty model from other errors and visit a good mesh after it.
+            first = root / "metadata-first.step.JSON"
+            refs = ["metadata.osd", "part.osd", "metadata.osd"]
+            first.write_text(json.dumps({"Items": [{"Model": name} for name in refs]}), "utf-8")
+            run = subprocess.run([sys.executable, "-B", Path(__file__).with_name("audit_assembly.py"),
+                                  first, "--exchange"], stdout=subprocess.PIPE, timeout=30, check=True)
+            report = success("inspect_assembly", Path(json.loads(run.stdout)["exchange_path"]))
+            if (report["complete"] is not False or report["diagnostics"] != []
+                    or [node["model"] for node in report["nodes"]] != [None, *refs]
+                    or [(m["path"], m["status"]) for m in report["models"]] !=
+                    [("metadata.osd", "OSD_NO_PRIMITIVES"), ("part.osd", "ok")]
+                    or report["models"][0]["mesh"] is not None):
+                raise ValueError("Expected both metadata references and the following mesh")
+            check_model(working, report["models"][1]["mesh"])
+            print("Metadata-only first model, repeated reference and following mesh passed", flush=True)
+
             tree = root / "case.step.JSON"
             tree.write_text(json.dumps(dict(Name="Сборка", Items=[
                 dict(Name="A", Model="part.osd"), dict(Name="B", Model="part.osd"),

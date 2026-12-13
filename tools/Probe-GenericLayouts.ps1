@@ -7,9 +7,14 @@ param(
     [switch] $SwissRoundTrip,
     [switch] $TryB2Address,
     [switch] $SwissToolBlocks,
+    [switch] $SwissHolderPoses,
     [switch] $SwissCapacity
 )
 $ErrorActionPreference = 'Stop'
+if ($SwissHolderPoses) {
+    if ($SwissToolBlocks -or $SwissCapacity -or $TryB2Address) { throw 'Use -SwissHolderPoses on its own' }
+    $SwissRoundTrip = $true
+}
 if ($TryB2Address -and !$SwissRoundTrip) { throw 'Use -SwissRoundTrip with -TryB2Address' }
 & "$PSScriptRoot/Probe-Template.ps1" -MachineMaker $MachineMaker -CamExe $CamExe | Out-Null
 if (!('MM19LayoutHost' -as [type])) {
@@ -65,6 +70,19 @@ try {
             $fixture = & "$PSScriptRoot/Probe-MachineCore.ps1" -MachineMaker $MachineMaker
         }
         foreach ($variant in $machine.GetTemplateTypes()) {
+            if ($SwissHolderPoses) {
+                if ($variant.Item2 -ne 'Type A (X2 - Y)') { continue }
+                foreach ($design in 0,45,90) {
+                    foreach ($initial in 0,45,90) {
+                        if ($design -ne 0 -and $design -ne $initial) { continue }
+                        $test = [Assets.Scripts.Model.Mechanisms.SwissType2FBMachine]::new()
+                        $test.ProcessInitNodesAddressables([MM19LayoutHost]::Assembly.Mechanisms)
+                        if (!$test.ChangeKinematicsByTemplateType($variant.Item1)) { throw "Cannot apply $($variant.Item1)" }
+                        & "$PSScriptRoot/Probe-SwissXml.ps1" -Machine $test -Folder $dest -Variant $variant.Item2 -Triangle (Join-Path $fixture.Directory 'triangle.osd') -Blocks Main -HolderPoses -Initial $initial -Design $design
+                    }
+                }
+                return
+            }
             if ($SwissToolBlocks) {
                 $modes = if ($SwissCapacity) { 'AtLimit','OverLimit' } else { 'Main','Sub','Both' }
                 foreach ($mode in $modes) {
@@ -92,6 +110,7 @@ try {
                 }
             }
         }
+        if ($SwissHolderPoses) { throw 'Type A (X2 - Y) not found' }
         return
     }
     $layouts = [Assets.Scripts.Model.Mechanisms.GenericMillingGeometry]::SupportedTemplates

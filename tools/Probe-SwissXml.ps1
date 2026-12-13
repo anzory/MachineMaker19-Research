@@ -1,6 +1,7 @@
 #requires -Version 7.0
 # Invoked by Probe-GenericLayouts.ps1 -SwissRoundTrip after setting up the host.
-param($Machine, [string] $Folder, [string] $Variant, [string] $Triangle, [switch]$RenameB, [string] $Blocks)
+param($Machine, [string] $Folder, [string] $Variant, [string] $Triangle, [switch]$RenameB, [string] $Blocks,
+      [switch] $HolderPoses, [int] $Initial, [int] $Design)
 $ErrorActionPreference = 'Stop'
 $save = [Assets.Scripts.Model.Assembly.AssemblySerializationSession]::new()
 $load = [Assets.Scripts.Model.Assembly.AssemblyDeserializationSession]::new()
@@ -12,6 +13,7 @@ $reader = [Assets.Scripts.Serialization.MachineScheme.MachineSchemeDeserializer]
 $writer = [Assets.Scripts.Serialization.MachineScheme.MachineSchemeSerializer]
 $swissData = [Assets.Scripts.Serialization.MachineScheme.MachineSchemeData.SwissTypeMachineData]
 $id = 'TestSwiss' + [IO.Directory]::GetFiles($Folder,'*.xml').Length
+if ($HolderPoses) { $id = "Swiss_I${Initial}_D${Design}" }
 $path = Join-Path $Folder "$id.xml"
 $save.Start()
 $save.SetSchemeMainFolder($Folder)
@@ -30,6 +32,10 @@ $axis.Location.SetPosition([ref]$center)
 $conn = $axis.GetIncomingMovableConnection()
 $conn.Min = 0
 $conn.Max = 90
+if ($HolderPoses) {
+    $conn.Home = $Initial
+    $conn.DesignTimeValue = $Design
+}
 if ($Blocks) {
     function Add-ProbeHolder($block, [int]$number) {
         $block.Enabled = $true
@@ -146,6 +152,38 @@ if ($Blocks) {
         $readPoint -ne $(if ($Blocks -eq 'Sub') {'2 1 -3'} else {'1 2 3'}) -or
         (@($lathe.X,$lathe.Y,$lathe.Z) -join ' ') -ne '1 2 3') {
         throw "Unexpected holder position $path"
+    }
+    if ($HolderPoses) {
+        if ($joint.Home -ne $Initial -or $joint.DesignTimeValue -ne $Design -or
+            $restored.GetParent().AxisParameters.Address -ne 'X1') { throw "Axis mismatch $id" }
+        $x1 = $machineBack.GetNodeRealWorldD($restored.GetParent(), $null)
+        function Get-X1Matrix($node) {
+            $world = $machineBack.GetNodeRealWorldD($node, $null)
+            # R_X1^T * R_world, R_X1^T * (t_world - t_X1) for rigid poses.
+            foreach ($r in 0..2) {
+                foreach ($c in 0..3) {
+                    $sum = 0.0
+                    foreach ($k in 0..2) {
+                        $entry = $world[$k,$c]
+                        if ($c -eq 3) { $entry -= $x1[$k,3] }
+                        $sum += $x1[$k,$r] * $entry
+                    }
+                    $sum
+                }
+            }
+            0; 0; 0; 1
+        }
+        [pscustomobject]@{
+            Template = $Variant
+            Parent = $restored.GetParent().AxisParameters.Address
+            Initial = $joint.Home
+            Design = $joint.DesignTimeValue
+            AxisB = @(Get-X1Matrix $restored)
+            Lathe7 = @(Get-X1Matrix $turn[0])
+            Axial11 = @(Get-X1Matrix $main[0])
+            File = $path
+        }
+        return
     }
     [pscustomobject]@{
         Template = $Variant

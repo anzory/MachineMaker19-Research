@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SCCollection ID="">
+  <SCType ID="Swiss_I0_D0" Type="SwissLathe2ChannelTemplate" Enabled="True">
+    <MachineDimensions Expanded="True">
+      <MaxZ DefaultValue="1000" />
+      <BAxis>
+        <Enabled DefaultValue="True" />
+        <CenterX DefaultValue="12.5" />
+        <CenterY DefaultValue="-25.25" />
+        <CenterZ DefaultValue="37.75" />
+      </BAxis>
+      <Y2Axis DefaultValue="True" />
+      <LatheTools Expanded="False">
+        <OffsetX DefaultValue="0" Visible="False" />
+        <OffsetY DefaultValue="0" Visible="False" />
+        <OffsetZ DefaultValue="0" Visible="False" />
+        <Step DefaultValue="0" Visible="False" />
+        <Tool1>
+          <N DefaultValue="7" />
+          <X DefaultValue="3" />
+          <Y DefaultValue="-1" />
+          <Z DefaultValue="-2" />
+          <Enabled DefaultValue="True" />
+        </Tool1>
+        <Tool2>
+          <Enabled DefaultValue="False" />
+        </Tool2>
+        <Tool3>
+          <Enabled DefaultValue="False" />
+        </Tool3>
+        <Tool4>
+          <Enabled DefaultValue="False" />
+        </Tool4>
+        <Tool5>
+          <Enabled DefaultValue="False" />
+        </Tool5>
+        <Tool6>
+          <Enabled DefaultValue="False" />
+        </Tool6>
+        <Tool7>
+          <Enabled DefaultValue="False" />
+        </Tool7>
+        <Tool8>
+          <Enabled DefaultValue="False" />
+        </Tool8>
+        <Tool9>
+          <Enabled DefaultValue="False" />
+        </Tool9>
+      </LatheTools>
+      <ODDriveTools Expanded="False">
+        <OffsetX DefaultValue="0" Visible="False" />
+        <OffsetY DefaultValue="0" Visible="False" />
+        <OffsetZ DefaultValue="0" Visible="False" />
+        <Step DefaultValue="0" Visible="False" />
+        <Tool1>
+          <Enabled DefaultValue="False" />
+        </Tool1>
+        <Tool2>
+          <Enabled DefaultValue="False" />
+        </Tool2>
+        <Tool3>
+          <Enabled DefaultValue="False" />
+        </Tool3>
+        <Tool4>
+          <Enabled DefaultValue="False" />
+        </Tool4>
+        <Tool5>
+          <Enabled DefaultValue="False" />
+        </Tool5>
+        <Tool6>
+          <Enabled DefaultValue="False" />
+        </Tool6>
+        <Tool7>
+          <Enabled DefaultValue="False" />
+        </Tool7>
+        <Tool8>
+          <Enabled DefaultValue="False" />
+        </Tool8>
+        <Tool9>
+          <Enabled DefaultValue="False" />
+        </Tool9>
+      </ODDriveTools>
+      <CounterTools Expanded="False">
+        <OffsetX DefaultValue="0" Visible="False" />
+        <OffsetY DefaultValue="0" Visible="False" />
+        <OffsetZ DefaultValue="0" Visible="False" />
+        <Step DefaultValue="0" Visible="False" />
+        <Tool1>
+          <Enabled DefaultValue="False" />
+        </Tool1>
+        <Tool2>
+          <Enabled DefaultValue="False" />
+        </Tool2>
+        <Tool3>
+          <Enabled DefaultValue="False" />
+        </Tool3>
+        <Tool4>
+          <Enabled DefaultValue="False" />
+        </Tool4>
+        <Tool5>
+          <Enabled DefaultValue="False" />
+        </Tool5>
+        <Tool6>
+          <Enabled DefaultValue="False" />
+        </Tool6>
+        <Tool7>
+          <Enabled DefaultValue="False" />
+        </Tool7>
+        <Tool8>
+          <Enabled DefaultValue="False" />
+        </Tool8>
+        <Tool9>
+          <Enabled DefaultValue="False" />
+        </Tool9>
+      </CounterTools>
+      <AxialTools Expanded="False">
+        <OffsetX DefaultValue="0" Visible="False" />
+        <OffsetY DefaultValue="0" Visible="False" />
+        <OffsetZ DefaultValue="0" Visible="False" />
+        <Step DefaultValue="0" Visible="False" />
+        <StepY DefaultValue="0" Visible="False" />
+        <Thickness DefaultValue="10" />
+        <Tool1>
+          <N DefaultValue="11" />
+          <X DefaultValue="-2" />
+          <Y DefaultValue="-1" />
+          <Z DefaultValue="-3" />
+          <Enabled DefaultValue="True" />
+        </Tool1>
+        <Tool2>
+          <Enabled DefaultValue="False" />
+        </Tool2>
+        <Tool3>
+          <Enabled DefaultValue="False" />
+        </Tool3>
+        <Tool4>
+          <Enabled DefaultValue="False" />
+        </Tool4>
+        <Tool5>
+          <Enabled DefaultValue="False" />
+        </Tool5>
+        <Tool6>
+          <Enabled DefaultValue="False" />
+        </Tool6>
+        <Tool7>
+          <Enabled DefaultValue="False" />
+        </Tool7>
+        <Tool8>
+          <Enabled DefaultValue="False" />
+        </Tool8>
+        <Tool9>
+          <Enabled DefaultValue="False" />
+        </Tool9>
+      </AxialTools>
+      <SubTools Expanded="False">
+        <OffsetX DefaultValue="0" Visible="False" />
+        <OffsetY DefaultValue="0" Visible="False" />
+        <OffsetZ DefaultValue="0" Visible="False" />
+        <Step DefaultValue="0" Visible="False" />
+        <Tool1>
+          <Enabled DefaultValue="False" />
+        </Tool1>
+        <Tool2>
+          <Enabled DefaultValue="False" />
+        </Tool2>
+        <Tool3>
+          <Enabled DefaultValue="False" />
+        </Tool3>
+        <Tool4>
+          <Enabled DefaultValue="False" />
+        </Tool4>
+        <Tool5>
+          <Enabled DefaultValue="False" />
+        </Tool5>
+      </SubTools>
+    </MachineDimensions>
+    <MachineStateParameters>
+      <AxisX1Pos>
+        <Enabled DefaultValue="True" />
+        <Min DefaultValue="0" />
+        <Max DefaultValue="1000" />
+        <InitialValue DefaultValue="0" />
+      </AxisX1Pos>
+      <AxisY1Pos>
+        <Enabled DefaultValue="True" />
+        <Min DefaultValue="0" />
+        <Max DefaultValue="1000" />
+        <InitialValue DefaultValue="0" />
+      </AxisY1Pos>
+      <AxisZ1Pos>
+        <Enabled DefaultValue="True" />
+        <Min DefaultValue="0" />
+        <Max DefaultValue="1000" />
+        <InitialValue DefaultValue="0" />
+      </AxisZ1Pos>
+      <AxisC1Pos>
+        <Enabled DefaultValue="True" />
+        <Min DefaultValue="-180" />
+        <Max DefaultValue="180" />
+        <InitialValue DefaultValue="0" />
+      </AxisC1Pos>
+      <AxisX2Pos>
+        <Enabled DefaultValue="True" />
+        <Min DefaultValue="0" />
+        <Max DefaultValue="1000" />
+        <InitialValue DefaultValue="0" />
+      </AxisX2Pos>
+      <AxisY2Pos>
+        <Min DefaultValue="0" />
+        <Max DefaultValue="1000" />
+        <InitialValue DefaultValue="0" />
+      </AxisY2Pos>
+      <AxisZ2Pos>
+        <Min DefaultValue="0" />
+        <Max DefaultValue="1000" />
+        <InitialValue DefaultValue="0" />
+        <Enabled DefaultValue="True" />
+      </AxisZ2Pos>
+      <AxisC2Pos>
+        <Enabled DefaultValue="True" />
+        <Min DefaultValue="-180" />
+        <Max DefaultValue="180" />
+        <InitialValue DefaultValue="0" />
+      </AxisC2Pos>
+      <AxisBPos>
+        <AxisControl DefaultValue="Manual" />
+        <Min DefaultValue="0" />
+        <Max DefaultValue="90" />
+        <InitialValue DefaultValue="0" />
+      </AxisBPos>
+    </MachineStateParameters>
+    <Schema>
+      <AxisZ1>
+        <AxisC1>
+          <MainSpindle />
+          <ImageFile DefaultValue="Images\Swiss_I0_D0_C1.osd" />
+          <VisualProperties Use3DModelColors="True">
+            <Visible DefaultValue="True" />
+          </VisualProperties>
+        </AxisC1>
+        <ImageFile DefaultValue="Images\Swiss_I0_D0_Z1.osd" />
+        <VisualProperties Use3DModelColors="True">
+          <Visible DefaultValue="True" />
+        </VisualProperties>
+      </AxisZ1>
+      <AxisY1>
+        <AxisX1>
+          <ImageFile DefaultValue="Images\Swiss_I0_D0_X1.osd" />
+          <ODTools>
+            <ODTurnToolsBlock>
+              <ODTurnTools />
+            </ODTurnToolsBlock>
+          </ODTools>
+          <AxisB>
+            <AxialBlock>
+              <AxialBlockNode>
+                <MainAxialTools />
+              </AxialBlockNode>
+            </AxialBlock>
+            <ImageFile DefaultValue="Images\Swiss_I0_D0_B.osd" />
+            <VisualProperties Use3DModelColors="True">
+              <Visible DefaultValue="True" />
+            </VisualProperties>
+          </AxisB>
+          <VisualProperties Use3DModelColors="True">
+            <Visible DefaultValue="True" />
+          </VisualProperties>
+        </AxisX1>
+        <ImageFile DefaultValue="Images\Swiss_I0_D0_Y1.osd" />
+        <VisualProperties Use3DModelColors="True">
+          <Visible DefaultValue="True" />
+        </VisualProperties>
+      </AxisY1>
+      <AxisY2>
+        <ImageFile DefaultValue="Images\Swiss_I0_D0_Y2.osd" />
+        <VisualProperties Use3DModelColors="True">
+          <Visible DefaultValue="True" />
+        </VisualProperties>
+      </AxisY2>
+      <AxisX2>
+        <AxisZ2>
+          <AxisC2>
+            <SubSpindle />
+            <ImageFile DefaultValue="Images\Swiss_I0_D0_C2.osd" />
+            <VisualProperties Use3DModelColors="True">
+              <Visible DefaultValue="True" />
+            </VisualProperties>
+          </AxisC2>
+          <SubSpindleTools />
+          <ImageFile DefaultValue="Images\Swiss_I0_D0_Z2.osd" />
+          <VisualProperties Use3DModelColors="True">
+            <Visible DefaultValue="True" />
+          </VisualProperties>
+        </AxisZ2>
+        <ImageFile DefaultValue="Images\Swiss_I0_D0_X2.osd" />
+        <VisualProperties Use3DModelColors="True">
+          <Visible DefaultValue="True" />
+        </VisualProperties>
+      </AxisX2>
+      <ImageFile DefaultValue="Images\Swiss_I0_D0_Base.osd" />
+      <VisualProperties Use3DModelColors="True">
+        <Visible DefaultValue="True" />
+      </VisualProperties>
+      <SCType ID="MechanismFamily" Type="String" DefaultValue="CNCMachine" Enabled="False" />
+      <SCType ID="MechanismType" Type="String" DefaultValue="SwissType2FBMachine" Enabled="False" />
+      <SCType ID="MechanismBrand" Type="String" Enabled="False" />
+      <SCType ID="MechanismGuid" Type="String" DefaultValue="8868b3af-7a4b-4c4f-bd11-a4c68d9fd95a" Enabled="False" />
+    </Schema>
+  </SCType>
+  <SCType ID="SchemeContentHash" Type="String" Enabled="False" DefaultValue="7b0a04d948ccc9f0e4b290e21f73d08db2ef84250636c0dc853d2797cd1bbe75" />
+</SCCollection>

@@ -1,0 +1,2 @@
+# Keep the exact bytes emitted by MachineCore, including the CRLF line endings.
+*.xml -text whitespace=cr-at-eol
