@@ -8,9 +8,11 @@ param(
     [switch] $TryB2Address,
     [switch] $SwissToolBlocks,
     [switch] $SwissHolderPoses,
+    [switch] $SwissSocketPairs,
     [switch] $SwissCapacity
 )
 $ErrorActionPreference = 'Stop'
+if ($SwissSocketPairs) { $SwissHolderPoses = $true }
 if ($SwissHolderPoses) {
     if ($SwissToolBlocks -or $SwissCapacity -or $TryB2Address) { throw 'Use -SwissHolderPoses on its own' }
     $SwissRoundTrip = $true
@@ -72,14 +74,17 @@ try {
         foreach ($variant in $machine.GetTemplateTypes()) {
             if ($SwissHolderPoses) {
                 if ($variant.Item2 -ne 'Type A (X2 - Y)') { continue }
-                foreach ($design in 0,45,90) {
-                    foreach ($initial in 0,45,90) {
-                        if ($design -ne 0 -and $design -ne $initial) { continue }
-                        $test = [Assets.Scripts.Model.Mechanisms.SwissType2FBMachine]::new()
-                        $test.ProcessInitNodesAddressables([MM19LayoutHost]::Assembly.Mechanisms)
-                        if (!$test.ChangeKinematicsByTemplateType($variant.Item1)) { throw "Cannot apply $($variant.Item1)" }
-                        & "$PSScriptRoot/Probe-SwissXml.ps1" -Machine $test -Folder $dest -Variant $variant.Item2 -Triangle (Join-Path $fixture.Directory 'triangle.osd') -Blocks Main -HolderPoses -Initial $initial -Design $design
-                    }
+                $cases = if ($SwissSocketPairs) {
+                    (0,0,10), (45,0,10), (45,45,10), (0,0,23.75)
+                } else {
+                    (0,0,10), (45,0,10), (90,0,10), (45,45,10), (90,90,10)
+                }
+                foreach ($case in $cases) {
+                    $initial, $design, $thickness = $case
+                    $test = [Assets.Scripts.Model.Mechanisms.SwissType2FBMachine]::new()
+                    $test.ProcessInitNodesAddressables([MM19LayoutHost]::Assembly.Mechanisms)
+                    if (!$test.ChangeKinematicsByTemplateType($variant.Item1)) { throw "Cannot apply $($variant.Item1)" }
+                    & "$PSScriptRoot/Probe-SwissXml.ps1" -Machine $test -Folder $dest -Variant $variant.Item2 -Triangle (Join-Path $fixture.Directory 'triangle.osd') -Blocks Main -HolderPoses -Initial $initial -Design $design -SocketPairs:$SwissSocketPairs -Thickness $thickness
                 }
                 return
             }

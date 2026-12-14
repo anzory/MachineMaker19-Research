@@ -1,0 +1,23 @@
+{
+  "id": "swiss.tool_connectors",
+  "revision": 1,
+  "title": "Swiss Type A. Как проверить встречное гнездо №11 и результат SetToolConnector",
+  "codes": [],
+  "scope": "MM-08. Схема Swiss_I0_D0.xml в отдельном SCConsole, I/D 0°/0°, толщина 10 мм. В AxialTools включена только Tool1. Проверены список гнёзд и запись ID в проекте без движений. Положение инструмента в CAM не измерялось.",
+  "versions": [
+    "SprutCAM 20.4.1",
+    "SCConsole 20.0.6.0",
+    "CAMIPC.MachinesLibrary 20.1.0.0",
+    "CAMIPC.PartStage 20.1.0.0",
+    "CAMAPI.PartStage 20.1.0.0"
+  ],
+  "explanation": "Основное MainAxialTool1 и встречное CounterAxialTool1 входят в список CAM как два разных гнезда с общим №11. В XMLProp им соответствуют каналы 0 и 1. Для идентификации используйте Id из ToolPieceConnector. Номер держателя, ToolID инструмента и индекс в списке имеют разный смысл. По одной строке ConnectorID нельзя подтвердить совместимость инструмента с гнездом или его фактическое размещение.",
+  "example": "В двух сеансах до и после добавления инструмента CAM перечислила ODTurnTool1, MainAxialTool1, CounterAxialTool1 и SubSpindle. Для ToolID=\"11\" проверили исходное гнездо, оба осевых и отсутствующий в списке MM08_NoSuchConnector_9B71. Через ICamIpcSetupStage.SetToolConnector все 12 вызовов в трёх сеансах дали rsError с Miss mandatory field \"ConnectorId\". В проекте остался ODTurnTool1. Через ICamApiSetupStage.SetToolConnector внутри CAM все семь вызовов, включая контрольные возвраты, дали rsSuccess. После каждого вызова из проекта читалась переданная строка, даже вымышленная.",
+  "actions": [
+    "В отдельном тестовом SCConsole дождитесь WaitForStarted. Загрузите копию схемы через LoadMachineFromFile и SetActiveProjectMachine. Повторно получите проект, сверьте XMLNodeName и GUID, проверьте ID схемы в установке.",
+    "Внутри CAM из ICamApiMacro.Run получите ICamApiApplication через context.CamApplication. У активного проекта прочитайте Machine.ToolPieceConnectorsCount и для каждого индекса от нуля до count − 1 сохраните ToolPieceConnector[i].Id и Name. Каналы проверьте отдельно по XMLProp.",
+    "Сопоставьте ID со списком. В тестовом проекте после каждого вызова SetToolConnector заново получите проект и прочитайте ToolsList.ToolInfo[0].ConnectorID. Для отрицательного контроля используйте заведомо отсутствующий ID. Ошибка IPC на исходном гнезде не доказывает недоступность встречного.",
+    "Для подтверждения назначения независимо проверьте, где CAM показывает инструмент, и сравните с отрицательным контролем. До такой проверки указывайте только наличие гнезда в списке и результат чтения ID. Для других схем, углов и версий повторите проверку."
+  ],
+  "verification": "https://github.com/Dizory/MachineMaker19-Research/pull/1#issuecomment-7679333824"
+}

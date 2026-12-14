@@ -1,7 +1,7 @@
 #requires -Version 7.0
 # Invoked by Probe-GenericLayouts.ps1 -SwissRoundTrip after setting up the host.
 param($Machine, [string] $Folder, [string] $Variant, [string] $Triangle, [switch]$RenameB, [string] $Blocks,
-      [switch] $HolderPoses, [int] $Initial, [int] $Design)
+      [switch] $HolderPoses, [int] $Initial, [int] $Design, [switch] $SocketPairs, [double] $Thickness = 10)
 $ErrorActionPreference = 'Stop'
 $save = [Assets.Scripts.Model.Assembly.AssemblySerializationSession]::new()
 $load = [Assets.Scripts.Model.Assembly.AssemblyDeserializationSession]::new()
@@ -14,12 +14,23 @@ $writer = [Assets.Scripts.Serialization.MachineScheme.MachineSchemeSerializer]
 $swissData = [Assets.Scripts.Serialization.MachineScheme.MachineSchemeData.SwissTypeMachineData]
 $id = 'TestSwiss' + [IO.Directory]::GetFiles($Folder,'*.xml').Length
 if ($HolderPoses) { $id = "Swiss_I${Initial}_D${Design}" }
+if ($SocketPairs) {
+    $Machine.AxialToolsThickness = $Thickness
+    if ($Thickness -eq 23.75) { $id += '_T2375' }
+}
 $path = Join-Path $Folder "$id.xml"
 $save.Start()
 $save.SetSchemeMainFolder($Folder)
 $collection = $reader::LoadInheritedFromSwissType2FBMachine($id)
 $save.SetMachineCollection($collection)
 $ext = [Assets.Scripts.Model.MachineScheme.SCTypeExtensions]
+if ($SocketPairs) {
+    # Give each test machine its own library identity before serialization.
+    $guid = [guid]::NewGuid().ToString('B')
+    $collection.Caption = $id
+    [void]$ext::SetValueToFoundChildId($collection, 'GUID', $guid)
+    [void]$ext::SetValueToFoundChildId($collection, 'Name', $id)
+}
 $schema = $ext::GetChildByType($collection,"Schema")
 if (!$schema) { $schema = $ext::GetChildById($collection,"Schema") }
 $ext::MakeObjectByType($schema,$collection.XMLObjectType)
@@ -173,7 +184,7 @@ if ($Blocks) {
             }
             0; 0; 0; 1
         }
-        [pscustomobject]@{
+        $pose = [ordered]@{
             Template = $Variant
             Parent = $restored.GetParent().AxisParameters.Address
             Initial = $joint.Home
@@ -183,6 +194,17 @@ if ($Blocks) {
             Axial11 = @(Get-X1Matrix $main[0])
             File = $path
         }
+        if ($SocketPairs) {
+            if ($doc.SelectSingleNode('/SCCollection/SCType/GUID').DefaultValue -ne $guid) { throw "Missing GUID $id" }
+            $stored = $doc.SelectSingleNode('//MachineDimensions/AxialTools/Thickness')
+            if ($params[0].Name -ne 'Tool1' -or !$stored -or [double]$stored.DefaultValue -ne $Thickness -or
+                $machineBack.AxialToolsThickness -ne $Thickness) { throw "Axial block mismatch $id" }
+            $pose.Thickness = $machineBack.AxialToolsThickness
+            $pose.X1TurnNumbers = @($turn[0].N)
+            $pose.BTools1Numbers = @($main[0].N)
+            $pose.BTools2Numbers = @($sub | ForEach-Object { $_.N })
+        }
+        [pscustomobject]$pose
         return
     }
     [pscustomobject]@{

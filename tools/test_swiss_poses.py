@@ -5,6 +5,8 @@ from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
 
+from verify_swiss_sockets import verify
+
 
 FIXTURES = Path(__file__).resolve().parents[1] / "contracts" / "swiss"
 
@@ -53,6 +55,25 @@ class SwissPoseTests(unittest.TestCase):
         self.check_matrix(pose["Lathe7"], [0,0,1,3, -1,0,0,-1, 0,-1,0,-2, 0,0,0,1])
         self.check_matrix(pose["Axial11"], [
             0,-1,0,x-2, -c,0,s,y-c+3*s, -s,0,-c,z-s-3*c, 0,0,0,1])
+
+    def test_counter_socket_prediction(self):
+        for version in (19, 20):
+            reference = json.loads((FIXTURES / f"v{version}" / "poses.json").read_text(encoding="utf-8-sig"))
+            rows = [dict(p, Thickness=10, X1TurnNumbers=[7], BTools1Numbers=[11], BTools2Numbers=[])
+                    for p in reference if p["Initial"] in (0, 45)]
+            rows.append(dict(next(p for p in rows if p["Initial"] == 0), Thickness=23.75))
+            for prediction in verify(rows, reference):
+                angle = radians(prediction["initial"] - prediction["design"])
+                s, c = sin(angle), cos(angle)
+                h = prediction["thickness"] + 3
+                self.check_matrix(prediction["predictedCounterInX1"], [
+                    -1, 0, 0, 10.5, 0, -c, -s, -25.25 - c + h*s,
+                    0, -s, c, 37.75 - s - h*c, 0, 0, 0, 1])
+            with self.assertRaises(ValueError):
+                list(verify(rows[:-1], reference))
+            rows[-1]["BTools2Numbers"] = [22]
+            with self.assertRaises(ValueError):
+                list(verify(rows, reference))
 
     def test_reloaded_holders_relative_to_x1(self):
         for version in (19, 20):
