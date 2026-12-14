@@ -1,0 +1,23 @@
+{
+  "schema": "mm.assembly/1",
+  "units": "mm",
+  "nodes": [
+    {"id": "", "parent": null, "name": "Станок", "model": "images/head.osd"},
+    {"id": "/Items/0", "parent": "", "name": "Кожухи", "model": null},
+    {"id": "/Items/0/Items/0", "parent": "/Items/0", "name": "Каретка", "model": "images/slide.osd"},
+    {"id": "/Items/0/Items/1", "parent": "/Items/0", "name": "Каретка", "model": "images/slide.osd"},
+    {"id": "/Items/1", "parent": "", "name": "Опора", "model": "images/head.osd"},
+    {"id": "/Items/1/Items/0", "parent": "/Items/1", "name": "Вставки", "model": null},
+    {"id": "/Items/1/Items/0/Items/0", "parent": "/Items/1/Items/0", "name": "Каретка", "model": "images/slide.osd"},
+    {"id": "/Items/2", "parent": "", "name": "Ось X", "model": "images/empty.osd"},
+    {"id": "/Items/2/Items/0", "parent": "/Items/2", "name": "Опора", "model": "images/head.osd"},
+    {"id": "/Items/3", "parent": "", "name": "Вставки", "model": null},
+    {"id": "/Items/3/Items/0", "parent": "/Items/3", "name": "Опора", "model": "images/head.osd"}
+  ],
+  "models": [
+    {"path": "images/empty.osd", "sha256": "e6b51aa870e72cc362043f3b06951ed31af950aecdc24d7dfd28a57050363aaa", "ch": "not_requested"},
+    {"path": "images/slide.osd", "sha256": "3a9824554e2ada1eeba6e6eef0919424ac14feecdd25680906d55834ee0da6c0", "ch": "not_requested"},
+    {"path": "images/head.osd", "sha256": "63121276481951ef65d843be179d96eebeb0aef465681b7d0da8f65706107f3a", "ch": "not_requested"}
+  ],
+  "diagnostics": []
+}

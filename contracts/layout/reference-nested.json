@@ -1,0 +1,38 @@
+{
+  "assemblyPoses": {
+    "frame": "assembly-zero",
+    "units": "mm",
+    "placements": [
+      {"nodeId": "/Items/2/Items/0", "matrixRowMajor": [1,0,0,11.25, 0,-1,0,18.75, 0,0,-1,-1.5, 0,0,0,1]},
+      {"nodeId": "/Items/1", "matrixRowMajor": [-1,0,0,20.125, 0,1,0,-8.25, 0,0,-1,2.75, 0,0,0,1]},
+      {"nodeId": "", "matrixRowMajor": [1,0,0,-5, 0,0,-1,6, 0,1,0,9, 0,0,0,1]},
+      {"nodeId": "/Items/3/Items/0", "matrixRowMajor": [0,0,1,7, 0,1,0,-11, -1,0,0,32, 0,0,0,1]},
+      {"nodeId": "/Items/2", "matrixRowMajor": [1,0,0,12.5, 0,1,0,-21.75, 0,0,1,4.25, 0,0,0,1]},
+      {"nodeId": "/Items/0/Items/0", "matrixRowMajor": [1,0,0,11, 0,1,0,32, 0,0,1,53, 0,0,0,1]},
+      {"nodeId": "/Items/1/Items/0/Items/0", "matrixRowMajor": [0,1,0,-9, -1,0,0,100, 0,0,1,-18, 0,0,0,1]},
+      {"nodeId": "/Items/0/Items/1", "matrixRowMajor": [0,-1,0,140, 1,0,0,-49, 0,0,1,545, 0,0,0,1]}
+    ]
+  },
+  "expectedLocalTranslations": {
+    "7696807054": {
+      "": [-130,46,-516],
+      "/Items/0/Items/0": [46,-53,-22],
+      "/Items/0/Items/1": [15,-9,20],
+      "/Items/1": [55.125,-93.25,-72.25],
+      "/Items/1/Items/0/Items/0": [26,15,-93],
+      "/Items/2": [47.5,-106.75,-70.75],
+      "/Items/2/Items/0": [46.25,-66.25,-76.5],
+      "/Items/3/Items/0": [-118,29,-493]
+    },
+    "7696838427": {
+      "": [-130,66,-471],
+      "/Items/0/Items/0": [46,-58,-12],
+      "/Items/0/Items/1": [15,11,65],
+      "/Items/1": [55.125,-98.25,-62.25],
+      "/Items/1/Items/0/Items/0": [26,10,-83],
+      "/Items/2": [47.5,-111.75,-60.75],
+      "/Items/2/Items/0": [46.25,-71.25,-66.5],
+      "/Items/3/Items/0": [-118,49,-448]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "template": "MillMachine_3d_Z_Tool_YX_Workpiece",
+  "toleranceMm": 1e-8,
+  "xmlSha256": "519498217aeafd381c4ceab1703a07aa88924d8a201a2d98be268cd85478c38c",
+  "cases": [
+    {
+      "id": "reference-mcp20",
+      "referencePoints": {"frame":"assembly-zero","units":"mm","spindleFace":[125,-40,525],"tableCenter":[-35.123456789,85.125,75.88888888888]},
+      "expected": [-160.123456789,125.125,-449.11111111112],
+      "actual": [-160.123456789,125.125,-449.11111111112],
+      "delta": [0,0,0],
+      "componentMatches": [true,true,true]
+    },
+    {
+      "id": "rounded",
+      "referencePoints": {"frame":"assembly-zero","units":"mm","spindleFace":[125,-40,525],"tableCenter":[-35.123456789,85.125,75.88888888888]},
+      "expected": [-160.123456789,125.125,-449.11111111112],
+      "actual": [-160.12,125.13,-449.11],
+      "delta": [0.003456789,0.005,0.00111111112],
+      "componentMatches": [false,false,false]
+    },
+    {
+      "id": "boundary",
+      "referencePoints": {"frame":"assembly-zero","units":"mm","spindleFace":[125,-40,525],"tableCenter":[125,-40,525]},
+      "expected": [0,0,0],
+      "actual": [1e-8,-1e-8,1.0000000000000002e-8],
+      "delta": [1e-8,-1e-8,1.0000000000000002e-8],
+      "componentMatches": [true,true,false]
+    },
+    {
+      "id": "lost-offset",
+      "referencePoints": {"frame":"assembly-zero","units":"mm","spindleFace":[0,0,0],"tableCenter":[0,-0.00001,0]},
+      "expected": [0,-0.00001,0],
+      "actual": [0,0,0],
+      "delta": [0,0.00001,0],
+      "componentMatches": [true,false,true]
+    },
+    {
+      "id": "nonzero-boundary",
+      "referencePoints": {"frame":"assembly-zero","units":"mm","spindleFace":[125,-40,525],"tableCenter":[225,-140,525]},
+      "expected": [100,-100,0],
+      "actual": [100.00000001,-100.00000001000001,0],
+      "delta": [9.999993721976352e-9,-1.0000007932831068e-8,0],
+      "componentMatches": [true,false,true]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "sha256": {
+    "a": "dd1aa3efceba0f133e4f1a3866babad81cdb3c3fcc63205c56a8703c3c061a04",
+    "b": "03d87661df8f2d470fe035ad08edf7eac9ab58db99b69a3fc2bc25a47529ee85",
+    "bom": "e5c8a33bf7f1357fcc194ed145df0008c293a828b8e4e9e63f74dd94e4a40459",
+    "crlf": "ddecb77e8203a9e063c96ae81d8590bbfc356a4a27ed9f1a16656f6d6348df0d",
+    "space": "7d10b752b0bc4607deb8e2fb19fc03f29fc259c79eb96d5030a95bbbd0abce85"
+  },
+  "assignments": [
+    {"nodeId": "/Items/0", "model": "images/0.osd", "target": "X"},
+    {"nodeId": "/Items/1", "model": "images/1.osd", "target": "Z"}
+  ],
+  "results": {
+    "a": "ok",
+    "b": "LAYOUT_MANIFEST_MISMATCH",
+    "bom": "LAYOUT_MANIFEST_MISMATCH",
+    "crlf": "LAYOUT_MANIFEST_MISMATCH",
+    "space": "LAYOUT_MANIFEST_MISMATCH",
+    "legacy-a": "ok",
+    "legacy-b": "ok",
+    "matched-bom": "ok",
+    "matched-crlf": "ok",
+    "matched-space": "ok",
+    "zeros": "LAYOUT_MANIFEST_MISMATCH",
+    "uppercase": "LAYOUT_FORMAT",
+    "length63": "LAYOUT_FORMAT",
+    "length65": "LAYOUT_FORMAT",
+    "nonhex": "LAYOUT_FORMAT",
+    "newline": "LAYOUT_FORMAT",
+    "null": "LAYOUT_FORMAT",
+    "number": "LAYOUT_FORMAT",
+    "boolean": "LAYOUT_FORMAT",
+    "array": "LAYOUT_FORMAT",
+    "object": "LAYOUT_FORMAT",
+    "duplicate": "LAYOUT_FORMAT",
+    "wrongKey": "LAYOUT_FORMAT"
+  }
+}

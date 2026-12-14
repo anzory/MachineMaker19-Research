@@ -1,0 +1,46 @@
+{
+  "layout": {
+    "nodes": [
+      {"id": "Base", "parent": null},
+      {"id": "X", "parent": "Y"},
+      {"id": "Y", "parent": "Base"},
+      {"id": "Z", "parent": "Base"}
+    ],
+    "bindings": [
+      {"nodeId": "/Items/3/Items/0", "target": "Z"},
+      {"nodeId": "/Items/2/Items/0", "target": "X"},
+      {"nodeId": "/Items/2", "target": "X"},
+      {"nodeId": "/Items/1/Items/0/Items/0", "target": "Y"},
+      {"nodeId": "/Items/1", "target": "Y"},
+      {"nodeId": "/Items/0/Items/1", "target": "Z"},
+      {"nodeId": "/Items/0/Items/0", "target": "X"},
+      {"nodeId": "", "target": "Base"}
+    ]
+  },
+  "fixedNodeIds": ["/Items/3/Items/0", "/Items/2/Items/0", "/Items/1/Items/0/Items/0", "/Items/0/Items/1", "/Items/0/Items/0"],
+  "allowEmptyAxes": ["X"],
+  "basePoses": {
+    "frame": "Base",
+    "units": "mm",
+    "placements": [
+      {"nodeId": "/Items/2/Items/0", "matrixRowMajor": [1, 0, 0, 11.25, 0, -1, 0, 18.75, 0, 0, -1, -1.5, 0, 0, 0, 1]},
+      {"nodeId": "/Items/1", "matrixRowMajor": [-1, 0, 0, 20.125, 0, 1, 0, -8.25, 0, 0, -1, 2.75, 0, 0, 0, 1]},
+      {"nodeId": "", "matrixRowMajor": [1, 0, 0, -5, 0, 0, -1, 6, 0, 1, 0, 9, 0, 0, 0, 1]},
+      {"nodeId": "/Items/3/Items/0", "matrixRowMajor": [0, 0, 1, 7, 0, 1, 0, -11, -1, 0, 0, 32, 0, 0, 0, 1]},
+      {"nodeId": "/Items/2", "matrixRowMajor": [1, 0, 0, 12.5, 0, 1, 0, -21.75, 0, 0, 1, 4.25, 0, 0, 0, 1]},
+      {"nodeId": "/Items/0/Items/0", "matrixRowMajor": [0, -1, 0, 30.125, 1, 0, 0, -12.25, 0, 0, 1, 3.75, 0, 0, 0, 1]},
+      {"nodeId": "/Items/1/Items/0/Items/0", "matrixRowMajor": [0, 1, 0, -9, -1, 0, 0, 100, 0, 0, 1, -18, 0, 0, 0, 1]},
+      {"nodeId": "/Items/0/Items/1", "matrixRowMajor": [0, 0, 1, 10.125, 1, 0, 0, -4.25, 0, 1, 0, 401.75, 0, 0, 0, 1]}
+    ]
+  },
+  "expected": [
+    {"nodeId": "", "target": "Base", "fixedId": null, "image": "Images/Base.osd", "localZ": 9, "firstInBase": [-8, -1, 14]},
+    {"nodeId": "/Items/0/Items/0", "target": "X", "fixedId": "XPartC713CF9B4B007470", "image": "Images/XPartC713CF9B4B007470.osd", "localZ": 3.75, "firstInBase": [28.125, -11.25, 6.75]},
+    {"nodeId": "/Items/0/Items/1", "target": "Z", "fixedId": "ZPart36208970290A3E34", "image": "Images/ZPart36208970290A3E34.osd", "localZ": 1.75, "firstInBase": [13.125, -3.25, 403.75]},
+    {"nodeId": "/Items/1", "target": "Y", "fixedId": null, "image": "Images/Y.osd", "localZ": 2.75, "firstInBase": [23.125, -3.25, -4.25]},
+    {"nodeId": "/Items/1/Items/0/Items/0", "target": "Y", "fixedId": "YPartC4FFA0A98E5441EF", "image": "Images/YPartC4FFA0A98E5441EF.osd", "localZ": -18, "firstInBase": [-7, 99, -15]},
+    {"nodeId": "/Items/2", "target": "X", "fixedId": null, "image": "Images/X.osd", "localZ": 4.25, "firstInBase": null},
+    {"nodeId": "/Items/2/Items/0", "target": "X", "fixedId": "XPartC7EBE5E326C7E996", "image": "Images/XPartC7EBE5E326C7E996.osd", "localZ": -1.5, "firstInBase": [8.25, 13.75, -8.5]},
+    {"nodeId": "/Items/3/Items/0", "target": "Z", "fixedId": "ZPartFD819BF77EB8DBAE", "image": "Images/ZPartFD819BF77EB8DBAE.osd", "localZ": -368, "firstInBase": [14, -6, 35]}
+  ]
+}

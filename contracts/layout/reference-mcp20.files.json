@@ -1,0 +1,55 @@
+{
+  "schema": "mm.milling-files/1",
+  "files": [
+    {
+      "path": "Images/Base.osd",
+      "size": 448,
+      "sha256": "1700be46b742ff009c91efb97223f1873bd2ac455442eefa3d7b870eb94c766e"
+    },
+    {
+      "path": "Images/X.osd",
+      "size": 236,
+      "sha256": "258da45ccbba81c4952c9e95f24f6cc2df5b0855249a719aff24fc5e24c051db"
+    },
+    {
+      "path": "Images/XPartC713CF9B4B007470.osd",
+      "size": 448,
+      "sha256": "288d4cd7292750da4e3133b29aeb3de70eba041879be6caf8bc1a3e310ae4001"
+    },
+    {
+      "path": "Images/XPartC7EBE5E326C7E996.osd",
+      "size": 448,
+      "sha256": "935af303591aca36bdfb4e56fd1d11a72811d3db22ed7c7d18aad9e93bd1a4dd"
+    },
+    {
+      "path": "Images/Y.osd",
+      "size": 448,
+      "sha256": "1a88583c263d6ee96d49809cfff0a4e7df4e427a52f622f25e44cae2eb1d40c1"
+    },
+    {
+      "path": "Images/YPartC4FFA0A98E5441EF.osd",
+      "size": 448,
+      "sha256": "586d4b12b816a18074f2253a6bebab273e61c8b15bfd62ef72a3522a21927c38"
+    },
+    {
+      "path": "Images/ZPart36208970290A3E34.osd",
+      "size": 448,
+      "sha256": "206df37ec25db73f36d2228f16fe876e7633ca64c056ee41f5f440e1b50bcf76"
+    },
+    {
+      "path": "Images/ZPartFD819BF77EB8DBAE.osd",
+      "size": 448,
+      "sha256": "905dbd998a18db00f337d79d51b12aeca4aad0d750de484d81aabc5710972154"
+    },
+    {
+      "path": "MM_772a45664eec40bfb518478b5682f5f9.xml",
+      "size": 7852,
+      "sha256": "519498217aeafd381c4ceab1703a07aa88924d8a201a2d98be268cd85478c38c"
+    },
+    {
+      "path": "Preview.bmp",
+      "size": 822,
+      "sha256": "b62b1eaf18edfab985c9eefe1f62ab7ce1795c5b4a387f395e1b1602c49ef3e1"
+    }
+  ]
+}

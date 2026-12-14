@@ -1,0 +1,17 @@
+{
+  "schema": "mm.layout-preview/1",
+  "units": "mm",
+  "nodes": [
+    {"id": "Base", "parent": null},
+    {"id": "X", "parent": "Y"},
+    {"id": "Y", "parent": "Base"},
+    {"id": "Z", "parent": "Base"}
+  ],
+  "assignments": [
+    {"nodeId": "/Items/0/Items/0", "model": "images/slide.osd", "target": "X"},
+    {"nodeId": "/Items/1", "model": "images/slide.osd", "target": "Y"},
+    {"nodeId": "/Items/2", "model": "images/head.osd", "target": "Z"}
+  ],
+  "diagnostics": [{"code": "missing_osd", "line": null}],
+  "geometryChecked": false
+}

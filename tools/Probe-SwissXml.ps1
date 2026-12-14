@@ -1,8 +1,13 @@
 #requires -Version 7.0
 # Invoked by Probe-GenericLayouts.ps1 -SwissRoundTrip after setting up the host.
 param($Machine, [string] $Folder, [string] $Variant, [string] $Triangle, [switch]$RenameB, [string] $Blocks,
-      [switch] $HolderPoses, [int] $Initial, [int] $Design, [switch] $SocketPairs, [double] $Thickness = 10)
+      [switch] $HolderPoses, [double] $Initial, [double] $Design, [switch] $SocketPairs, [double] $Thickness = 10,
+      [string] $PairInputs, [switch] $MeasureAngles, [double[]] $MeasureCenter, [switch] $ProbeFixed)
 $ErrorActionPreference = 'Stop'
+if ($MeasureAngles -and (!$PairInputs -or !$HolderPoses)) { throw 'Expected a Pair angle probe' }
+if ($MeasureCenter -and (!$PairInputs -or !$HolderPoses -or !$SocketPairs -or $MeasureCenter.Length -ne 3)) {
+    throw 'Expected three coordinates for the Pair dimension probe'
+}
 $save = [Assets.Scripts.Model.Assembly.AssemblySerializationSession]::new()
 $load = [Assets.Scripts.Model.Assembly.AssemblyDeserializationSession]::new()
 [MM19LayoutHost]::SaveSession = $save
@@ -39,13 +44,24 @@ $axis = $Machine.GetNodeByNodeType([Assets.Scripts.Model.Mechanisms.SwissTypeMac
 $axis.AxisParameters.Control = 'Manual'
 if ($RenameB) { $axis.AxisParameters.Address = 'B2' }
 $center = [MachineCore.Mathematics.Vector3D]::new(12.5,-25.25,37.75)
+if ($MeasureCenter) {
+    $center = [MachineCore.Mathematics.Vector3D]::new($MeasureCenter[0],$MeasureCenter[1],$MeasureCenter[2])
+}
 $axis.Location.SetPosition([ref]$center)
+if ($MeasureCenter) {
+    $assignedPosition = $axis.Location.Value.Position
+    $assignedDimensions = @($assignedPosition.X,$assignedPosition.Y,$assignedPosition.Z,$Machine.AxialToolsThickness)
+}
 $conn = $axis.GetIncomingMovableConnection()
 $conn.Min = 0
 $conn.Max = 90
 if ($HolderPoses) {
     $conn.Home = $Initial
     $conn.DesignTimeValue = $Design
+    if ($MeasureAngles) {
+        $assignedAngles = @([double]$conn.Home, [double]$conn.DesignTimeValue)
+        $angleTypes = @($conn.Home.GetType().FullName, $conn.DesignTimeValue.GetType().FullName)
+    }
 }
 if ($Blocks) {
     function Add-ProbeHolder($block, [int]$number) {
@@ -72,7 +88,38 @@ if ($Blocks) {
 }
 $images = Join-Path $Folder 'Images'
 [void][IO.Directory]::CreateDirectory($images)
+if ($ProbeFixed) {
+    if (!$PairInputs -or !$HolderPoses -or !$SocketPairs) { throw 'Expected the synthetic Twin probe' }
+    $templateNodes = $Machine.Nodes.Count
+    $fixedChildren = foreach ($parent in $axis.GetParent(),$axis) {
+        $role = [string]$Machine.GetNodeTypeByNode($parent)
+        foreach ($index in 1,2) {
+            $name = "${role}_$index"
+            $child = $Machine.AddNode($name, $parent, 'Fixed')
+            if ($child.GetParent() -ne $parent -or $child.GetIncomingConnectionType() -ne 'Fixed') {
+                throw "Invalid child $name"
+            }
+            $child
+        }
+    }
+}
 foreach ($node in $Machine.Nodes) {
+    if ($PairInputs) {
+        $role = [string]$Machine.GetNodeTypeByNode($node)
+        if ($ProbeFixed) {
+            if ($node -notin $fixedChildren) { continue }
+            $name = "$($node.Name).osd"
+        } else {
+            if ($role -notin 'X1','B') { continue }
+            $name = "Axis$role.osd"
+        }
+        $target = Join-Path $images $name
+        [IO.File]::Copy((Join-Path $PairInputs $name),$target,$false)
+        $local = [Assets.Scripts.Model.OSD.OSDReader]::GetMatrixFromOSD($target)
+        $node.VisualModel.FileName = $target
+        $node.VisualModel.Location.SetMatrixD([ref]$local)
+        continue
+    }
     $target = Join-Path $images ($id + '_' + $Machine.GetNodeTypeByNode($node) + '.osd')
     [IO.File]::Copy($Triangle,$target)
     $node.VisualModel.FileName = $target
@@ -87,20 +134,41 @@ $mechanisms = $swissData::LoadSwissTypeMachineFromXML($load).GetAwaiter().GetRes
 $restored = $mechanisms[0].GetNodeByNodeType([Assets.Scripts.Model.Mechanisms.SwissTypeMachine+STM_NodeType]::B)
 $joint = $restored.GetIncomingMovableConnection()
 $position = $restored.Location.Value.Position
-if ($position.X -ne $center.X -or $position.Y -ne $center.Y -or $position.Z -ne $center.Z) {
+if ($ProbeFixed) {
+    # Capture what survived the stock writer and loader without changing the saved schema.
+    $fixedReport = [ordered]@{
+        TemplateNodes = $templateNodes
+        Before = $Machine.Nodes.Count
+        After = $mechanisms[0].Nodes.Count
+        Roles = @($fixedChildren | ForEach-Object { [string]$Machine.GetNodeTypeByNode($_) })
+        Parents = @($fixedChildren | ForEach-Object { [string]$Machine.GetNodeTypeByNode($_.GetParent()) })
+        ImagesBefore = @($fixedChildren | ForEach-Object { [IO.Path]::GetFileName($_.VisualModel.FileName) })
+        ImagesAfter = @($mechanisms[0].Nodes | Where-Object { $_.VisualModel.FileName } |
+            ForEach-Object { [IO.Path]::GetFileName($_.VisualModel.FileName) })
+        XmlReferences = $doc.SelectNodes('//ImageFile').Count
+    }
+    if ($fixedReport.Before -ne $templateNodes + 4 -or $fixedReport.After -ne $templateNodes -or
+        $fixedReport.ImagesAfter.Count -or $fixedReport.XmlReferences) {
+        throw 'Swiss Fixed retention changed. Inspect the new schema before drawing conclusions.'
+    }
+}
+if (!$MeasureCenter -and ($position.X -ne $center.X -or $position.Y -ne $center.Y -or $position.Z -ne $center.Z)) {
     throw "Rotation center mismatch for $Variant"
 }
 if ($mechanisms.Count -ne 1 -or $restored.AxisParameters.Control -ne 'Manual' -or
-    !$joint -or $joint.Min -ne 0 -or $joint.Max -ne 90 -or $Machine.Nodes.Count -ne $mechanisms[0].Nodes.Count) {
+    !$joint -or $joint.Min -ne 0 -or $joint.Max -ne 90 -or (!$ProbeFixed -and $Machine.Nodes.Count -ne $mechanisms[0].Nodes.Count)) {
     throw "Restored machine does not match $Variant"
 }
 $matchesCount = 0
 foreach ($source in $Machine.Nodes) {
+    if ($ProbeFixed -and $source -in $fixedChildren) { continue }
     $target = $mechanisms[0].GetNodeByNodeType($Machine.GetNodeTypeByNode($source))
     $expectedAddress = if ($RenameB -and $source -eq $axis) { 'B' } else { $source.AxisParameters.Address }
+    $assigned = !$ProbeFixed -and (!$PairInputs -or [string]$Machine.GetNodeTypeByNode($source) -in 'X1','B')
     if (!$target -or $expectedAddress -ne $target.AxisParameters.Address -or
         $source.GetParent().AxisParameters.Address -ne $target.GetParent().AxisParameters.Address -or
-        $target.VisualModel.FileName -ne $source.VisualModel.FileName -or ![IO.File]::Exists($target.VisualModel.FileName)) {
+        ($assigned -and ($target.VisualModel.FileName -ne $source.VisualModel.FileName -or ![IO.File]::Exists($target.VisualModel.FileName))) -or
+        (!$assigned -and $target.VisualModel.FileName)) {
         throw "Node, address, parent or file mismatch in $Variant at $($source.Name)"
     }
     $matchesCount++
@@ -165,7 +233,7 @@ if ($Blocks) {
         throw "Unexpected holder position $path"
     }
     if ($HolderPoses) {
-        if ($joint.Home -ne $Initial -or $joint.DesignTimeValue -ne $Design -or
+        if ((!$MeasureAngles -and ([double]$joint.Home -ne $Initial -or [double]$joint.DesignTimeValue -ne $Design)) -or
             $restored.GetParent().AxisParameters.Address -ne 'X1') { throw "Axis mismatch $id" }
         $x1 = $machineBack.GetNodeRealWorldD($restored.GetParent(), $null)
         function Get-X1Matrix($node) {
@@ -187,18 +255,47 @@ if ($Blocks) {
         $pose = [ordered]@{
             Template = $Variant
             Parent = $restored.GetParent().AxisParameters.Address
-            Initial = $joint.Home
-            Design = $joint.DesignTimeValue
+            Initial = [double]$joint.Home
+            Design = [double]$joint.DesignTimeValue
             AxisB = @(Get-X1Matrix $restored)
             Lathe7 = @(Get-X1Matrix $turn[0])
             Axial11 = @(Get-X1Matrix $main[0])
             File = $path
         }
+        if ($ProbeFixed) { $pose.FixedReport = $fixedReport }
+        if ($MeasureAngles) {
+            $pose.Requested = @($Initial, $Design)
+            $pose.Assigned = $assignedAngles
+            $pose.AngleTypes = $angleTypes
+            # Inspect inherited properties on the loaded copy, including fields omitted from XML.
+            function Get-SwissTemplateField([string] $query) {
+                $node = $load.MachineCollectionItem
+                foreach ($key in $query.Split('/')) {
+                    $child = $ext::GetChildByType($node, $key)
+                    if (!$child) { $child = $ext::GetChildById($node, $key) }
+                    if (!$child) { throw "Missing $query" }
+                    $node = $child
+                }
+                return $node.DefaultValue
+            }
+            $pose.Group = Get-SwissTemplateField 'Group'
+            $pose.Image = Get-SwissTemplateField 'Image'
+            $pose.ParameterName = Get-SwissTemplateField 'Schema/AxisY1/AxisX1/AxisB/ParameterName'
+            $pose.Address = Get-SwissTemplateField 'MachineStateParameters/AxisBPos/Address'
+        }
         if ($SocketPairs) {
             if ($doc.SelectSingleNode('/SCCollection/SCType/GUID').DefaultValue -ne $guid) { throw "Missing GUID $id" }
             $stored = $doc.SelectSingleNode('//MachineDimensions/AxialTools/Thickness')
-            if ($params[0].Name -ne 'Tool1' -or !$stored -or [double]$stored.DefaultValue -ne $Thickness -or
-                $machineBack.AxialToolsThickness -ne $Thickness) { throw "Axial block mismatch $id" }
+            if ($MeasureCenter) {
+                $pose.Requested = $MeasureCenter + @($Thickness)
+                $pose.Assigned = $assignedDimensions
+                $pose.DimensionTypes = @($assignedDimensions | ForEach-Object { $_.GetType().FullName })
+                $pose.Loaded = @($position.X,$position.Y,$position.Z,$machineBack.AxialToolsThickness)
+            }
+            if ($params[0].Name -ne 'Tool1' -or !$stored -or (!$MeasureCenter -and
+                ([double]$stored.DefaultValue -ne $Thickness -or $machineBack.AxialToolsThickness -ne $Thickness))) {
+                throw "Axial block mismatch $id"
+            }
             $pose.Thickness = $machineBack.AxialToolsThickness
             $pose.X1TurnNumbers = @($turn[0].N)
             $pose.BTools1Numbers = @($main[0].N)

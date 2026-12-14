@@ -1,0 +1,14 @@
+{
+  "schema": "mm.assembly/1",
+  "units": "mm",
+  "nodes": [
+    {"id": "", "parent": null, "name": "Пара", "model": null},
+    {"id": "/Items/0", "parent": "", "name": "Деталь", "model": "images/0.osd"},
+    {"id": "/Items/1", "parent": "", "name": "Деталь", "model": "images/1.osd"}
+  ],
+  "models": [
+    {"path": "images/0.osd", "sha256": "4f27df5e0118ed25290de01984fd02398e9abca1375abe1fea365e6741cf8d87", "ch": "not_requested"},
+    {"path": "images/1.osd", "sha256": "ffaaf573b93056d997e4d0d8697719e89fbe69b3b08f8fc7e7beca8db33c3a2f", "ch": "not_requested"}
+  ],
+  "diagnostics": []
+}

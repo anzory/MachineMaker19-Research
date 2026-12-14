@@ -1,0 +1,21 @@
+{
+  "layout": {
+    "nodes": [
+      {"id": "Base", "parent": null},
+      {"id": "X", "parent": "Y"},
+      {"id": "Y", "parent": "Base"},
+      {"id": "Z", "parent": "Base"}
+    ],
+    "bindings": [
+      {"nodeId": "/Items/2", "target": "Z"},
+      {"nodeId": "/Items/1", "target": "X"},
+      {"nodeId": "/Items/0/Items/0", "target": "X"}
+    ]
+  },
+  "fixedNodeIds": ["/Items/1", "/Items/0/Items/0"],
+  "expected": [
+    {"nodeId": "/Items/0/Items/0", "target": "X", "fixedId": "XPartC713CF9B4B007470", "image": "Images/XPartC713CF9B4B007470.osd"},
+    {"nodeId": "/Items/1", "target": "X", "fixedId": "XPart129E9A0A9CFE657C", "image": "Images/XPart129E9A0A9CFE657C.osd"},
+    {"nodeId": "/Items/2", "target": "Z", "fixedId": null, "image": "Images/Z.osd"}
+  ]
+}

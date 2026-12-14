@@ -1,6 +1,7 @@
 """Cross-check a local MachineMakerMcp build against audit_assembly and MachineCore."""
 import argparse
 from collections import Counter
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -29,14 +30,14 @@ def check_logstep(source, result):
         raise ValueError("Expected 34 readable models with preserved CH statuses")
 
 
-def verify(server, installation, manifest=None, library=False, endeffector=None):
-    base = installation.parent / "Machines/Schemas"
-    working = base / "Abstract/Images/LowerEDMHead.osd"
-    mira = base / "Milling/5-axis (AB)/Mira2/Images/AxisY.osd"
+@contextmanager
+def stdio_session(server, installation=None, timeout=300):
+    env = os.environ.copy()
+    if installation is not None:
+        env["MM19_HOME"] = str(installation)
     proc = subprocess.Popen(["dotnet", server], text=True, encoding="utf-8",
-                            env=dict(os.environ, MM19_HOME=str(installation)),
-                            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-    timer = Timer(300, proc.kill)
+                            env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    timer = Timer(timeout, proc.kill)
     timer.start()
     seq = 0
 
@@ -57,6 +58,32 @@ def verify(server, installation, manifest=None, library=False, endeffector=None)
                     raise RuntimeError(response["error"])
                 return response["result"]
         raise RuntimeError("Server stopped before responding")
+
+    try:
+        send("initialize", dict(protocolVersion="2025-06-18", capabilities={},
+                                clientInfo=dict(name="mm-contract-test", version="1")))
+        send("notifications/initialized", {}, notify=True)
+        yield send
+    finally:
+        timer.cancel()
+        try:
+            proc.stdin.close()
+        except BrokenPipeError:
+            pass
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait()
+        proc.stdout.close()
+    if proc.returncode:
+        raise RuntimeError(f"Server exited with code {proc.returncode}")
+
+
+def verify(server, installation, manifest=None, library=False, endeffector=None):
+    base = installation.parent / "Machines/Schemas"
+    working = base / "Abstract/Images/LowerEDMHead.osd"
+    mira = base / "Milling/5-axis (AB)/Mira2/Images/AxisY.osd"
 
     def invoke(tool, path):
         result = send("tools/call", dict(name=tool, arguments=dict(path=str(path))))
@@ -81,10 +108,7 @@ def verify(server, installation, manifest=None, library=False, endeffector=None)
             check_model(path.parent / model["path"], model["mesh"])
         print(label, "112 nodes, 34 ok, complete=false, converter_error lines 6 and 8", flush=True)
 
-    try:
-        send("initialize", dict(protocolVersion="2025-06-18", capabilities={},
-                                clientInfo=dict(name="mm-contract-test", version="1")))
-        send("notifications/initialized", {}, notify=True)
+    with stdio_session(server, installation) as send:
         example = Path(__file__).resolve().parents[1] / "contracts/example.mm.json"
         result = success("inspect_assembly", example)
         if (result["complete"] or len(result["nodes"]) != 3 or len(result["models"]) != 1
@@ -181,15 +205,6 @@ def verify(server, installation, manifest=None, library=False, endeffector=None)
                     check_model(osd, json.loads(text))
                     counts["mesh"] += 1
             print(dict(counts), flush=True)
-    finally:
-        timer.cancel()
-        proc.stdin.close()
-        try:
-            proc.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-            proc.wait()
-        proc.stdout.close()
 
 
 if __name__ == "__main__":

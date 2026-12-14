@@ -1,0 +1,15 @@
+# The synthetic worker output must be byte-identical across checkouts.
+fixed-x-mcp20/*.xml -text -diff
+fixed-x-mcp20/Images/*.osd binary
+card-selective20/*.xml -text -diff
+card-selective20/Images/*.osd binary
+card-selective20/*.bmp binary
+reference-mcp20/*.xml -text -diff
+reference-mcp20/Images/*.osd binary
+reference-mcp20/*.bmp binary
+reference-mcp20.sha256 text eol=lf
+reference-mcp20.files.json text eol=lf
+manifest-pin/*.mm.json text eol=lf
+pair.step text eol=lf
+pair-shifted.step text eol=lf
+pair-distinct.step text eol=lf

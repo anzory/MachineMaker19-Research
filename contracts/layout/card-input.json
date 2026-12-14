@@ -1,0 +1,24 @@
+{
+  "card": {
+    "image": "Preview.bmp",
+    "sha256": "b62b1eaf18edfab985c9eefe1f62ab7ce1795c5b4a387f395e1b1602c49ef3e1"
+  },
+  "cases": [
+    {"id":"original", "expected":"ok"},
+    {"id":"unknown-size-field", "setBytes":[[35,0]], "rehash":true, "expected":"ok"},
+    {"id":"pixel-changed", "setBytes":[[54,1]], "expected":"CARD_DIGEST_MISMATCH"},
+    {"id":"pixel-reviewed", "setBytes":[[54,1]], "rehash":true, "expected":"ok"},
+    {"id":"signature-stale", "setBytes":[[0,0]], "expected":"CARD_DIGEST_MISMATCH"},
+    {"id":"signature", "setBytes":[[0,0]], "rehash":true, "expected":"CARD_BMP_INVALID"},
+    {"id":"offset", "setBytes":[[10,55]], "rehash":true, "expected":"CARD_BMP_INVALID"},
+    {"id":"depth", "setBytes":[[28,32]], "rehash":true, "expected":"CARD_BMP_INVALID"},
+    {"id":"compression", "setBytes":[[30,1]], "rehash":true, "expected":"CARD_BMP_INVALID"},
+    {"id":"height", "setBytes":[[22,0]], "rehash":true, "expected":"CARD_BMP_INVALID"},
+    {"id":"null-hash", "replace":{"sha256":null}, "expected":"CARD_FORMAT"},
+    {"id":"extra-field", "replace":{"group":"Milling"}, "expected":"CARD_FORMAT"},
+    {"id":"relative", "replace":{"image":"../Preview.bmp"}, "expected":"CARD_PATH"},
+    {"id":"stream", "replace":{"image":"Preview.bmp:other.bmp"}, "expected":"CARD_PATH"},
+    {"id":"device", "replace":{"image":"LPT1.bmp"}, "expected":"CARD_PATH"},
+    {"id":"missing", "replace":{"image":"absent.bmp"}, "expected":"CARD_NOT_FOUND"}
+  ]
+}

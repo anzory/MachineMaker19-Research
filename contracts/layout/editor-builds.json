@@ -1,0 +1,16 @@
+[
+  {
+    "bundleVersion": "19.0.0.5",
+    "isNightBuildVersion": false,
+    "globalManagersSha256": "08f2c6e5cee7ccc02c273ff9eb4cd15dcec5b0a3c3ee564e6a485a2c98676741",
+    "assemblySha256": "c23ca03c3b24da86b1da8117cb12e1cce2f97a910394e6f0f5dbf0b22f0216c3",
+    "coreSha256": "ee2cac92812e484efb5fd934864408ce7fcedd44538d717203b4037910797a48"
+  },
+  {
+    "bundleVersion": "20.0.1.7",
+    "isNightBuildVersion": false,
+    "globalManagersSha256": "7cbc65a111690b47f0fce0b6304e28f384f6b5aeadeb715d3528446aa9de6963",
+    "assemblySha256": "9d18f839888cada989fcf94c022e410d9fca2a0cdca0e56c4e60d87168e8b9ad",
+    "coreSha256": "ee2cac92812e484efb5fd934864408ce7fcedd44538d717203b4037910797a48"
+  }
+]

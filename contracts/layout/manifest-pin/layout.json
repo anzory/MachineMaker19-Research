@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    {"id": "Base", "parent": null},
+    {"id": "X", "parent": "Y"},
+    {"id": "Y", "parent": "Base"},
+    {"id": "Z", "parent": "Base"}
+  ],
+  "bindings": [
+    {"nodeId": "/Items/1", "target": "Z"},
+    {"nodeId": "/Items/0", "target": "X"}
+  ],
+  "manifestSha256": "dd1aa3efceba0f133e4f1a3866babad81cdb3c3fcc63205c56a8703c3c061a04"
+}

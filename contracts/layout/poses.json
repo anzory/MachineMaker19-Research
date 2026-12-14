@@ -1,0 +1,8 @@
+{
+  "units": "mm",
+  "placements": [
+    {"nodeId": "/Items/2", "matrixRowMajor": [0, 0, 1, 10.125, 1, 0, 0, -4.25, 0, 1, 0, 1.75, 0, 0, 0, 1]},
+    {"nodeId": "/Items/1", "matrixRowMajor": [-1, 0, 0, 20.125, 0, 1, 0, -8.25, 0, 0, -1, 2.75, 0, 0, 0, 1]},
+    {"nodeId": "/Items/0/Items/0", "matrixRowMajor": [0, -1, 0, 30.125, 1, 0, 0, -12.25, 0, 0, 1, 3.75, 0, 0, 0, 1]}
+  ]
+}

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SCCollection ID="">
+  <SCType ID="MM_772a45664eec40bfb518478b5682f5f9" Caption="MM_772a45664eec40bfb518478b5682f5f9" Type="AbstractMachine" Enabled="True">
+    <Schema Expanded="False" ImageFile="$(SUPPLEMENT_FOLDER)\Operations\TypeImages\Mill_3Axis_ico.bmp">
+      <ImageFile DefaultValue="Images\Base.osd" />
+      <VisualProperties Use3DModelColors="True">
+        <Visible DefaultValue="True" />
+      </VisualProperties>
+      <SCType ID="MechanismFamily" Type="String" DefaultValue="CNCMachine" Enabled="False" />
+      <SCType ID="MechanismType" Type="String" DefaultValue="MillingMachine" Enabled="False" />
+      <SCType ID="MechanismBrand" Type="String" Enabled="False" />
+      <SCType ID="MechanismGuid" Type="String" DefaultValue="3708de91-d016-413a-bc31-8d5558333084" Enabled="False" />
+      <SCType ID="MechanismParameters" Type="String" Enabled="False">
+        <SCType ID="GenericMachine_Version" Type="String" DefaultValue="1" Enabled="False" />
+        <SCType ID="GenericMachine_Template" Type="String" DefaultValue="MillMachine_3d_Z_Tool_YX_Workpiece" Enabled="False" />
+        <SCType ID="GenericMachine_Node_" Type="String" DefaultValue="b917e805-b13c-45cf-a090-4689011bae37" Enabled="False" />
+        <SCType ID="GenericMachine_Node_Enclosure" Type="String" DefaultValue="bfb65ce7-8aa7-4750-b4d7-0467f951b216" Enabled="False" />
+        <SCType ID="GenericMachine_Node_AxisZ" Type="String" DefaultValue="166c30f6-51bd-46e9-be87-99200fdff893" Enabled="False" />
+        <SCType ID="GenericMachine_Node_AxisY" Type="String" DefaultValue="0b7dbecc-627e-4859-9cf1-20deed85de98" Enabled="False" />
+        <SCType ID="GenericMachine_Node_AxisX" Type="String" DefaultValue="f6a399e5-e35e-438e-95c6-2b03854ada82" Enabled="False" />
+      </SCType>
+      <SCType ID="Enclosure" Caption="Enclosure" Type="TMachineAxis" IsMachineEnclosure="True">
+        <VisualProperties Use3DModelColors="True" ClickThrough="True">
+          <IsTransparent DefaultValue="True" />
+          <Transparence DefaultValue="0.95" />
+          <Visible DefaultValue="True" />
+        </VisualProperties>
+      </SCType>
+      <SCType ID="AxisZ" Caption="Axis Z" Type="TMachineAxis">
+        <Channel DefaultValue="1" />
+        <AxisType DefaultValue="Linear" />
+        <ParameterName DefaultValue="AxisZPos" />
+        <Direction>
+          <X DefaultValue="0" />
+          <Y DefaultValue="0" />
+          <Z DefaultValue="1" />
+        </Direction>
+        <VisualProperties Use3DModelColors="True">
+          <Visible DefaultValue="True" />
+        </VisualProperties>
+        <Scale DefaultValue="1" />
+        <SCType ID="ZPart36208970290A3E34" Caption="ZPart36208970290A3E34" Type="TMachineAxis">
+          <ImageFile DefaultValue="Images\ZPart36208970290A3E34.osd" />
+          <VisualProperties Use3DModelColors="True">
+            <Visible DefaultValue="True" />
+          </VisualProperties>
+        </SCType>
+        <SCType ID="ZPartFD819BF77EB8DBAE" Caption="ZPartFD819BF77EB8DBAE" Type="TMachineAxis">
+          <ImageFile DefaultValue="Images\ZPartFD819BF77EB8DBAE.osd" />
+          <VisualProperties Use3DModelColors="True">
+            <Visible DefaultValue="True" />
+          </VisualProperties>
+        </SCType>
+        <SCType ID="Tool" Caption="Tool" Type="TToolHolderNode">
+          <SupportedToolTypes>
+            <MillTool DefaultValue="True" />
+            <LatheCutter DefaultValue="False" />
+            <Cutter6D DefaultValue="False" />
+          </SupportedToolTypes>
+        </SCType>
+      </SCType>
+      <SCType ID="AxisY" Caption="Axis Y" Type="TMachineAxis">
+        <Channel DefaultValue="1" />
+        <ImageFile DefaultValue="Images\Y.osd" />
+        <AxisType DefaultValue="Linear" />
+        <ParameterName DefaultValue="AxisYPos" />
+        <Direction>
+          <X DefaultValue="0" />
+          <Y DefaultValue="-1" />
+          <Z DefaultValue="0" />
+        </Direction>
+        <VisualProperties Use3DModelColors="True">
+          <Visible DefaultValue="True" />
+        </VisualProperties>
+        <Scale DefaultValue="1" />
+        <SCType ID="AxisX" Caption="Axis X" Type="TMachineAxis">
+          <Channel DefaultValue="1" />
+          <ImageFile DefaultValue="Images\X.osd" />
+          <AxisType DefaultValue="Linear" />
+          <ParameterName DefaultValue="AxisXPos" />
+          <Direction>
+            <X DefaultValue="-1" />
+            <Y DefaultValue="0" />
+            <Z DefaultValue="0" />
+          </Direction>
+          <VisualProperties Use3DModelColors="True">
+            <Visible DefaultValue="True" />
+          </VisualProperties>
+          <Scale DefaultValue="1" />
+          <SCType ID="XPartC713CF9B4B007470" Caption="XPartC713CF9B4B007470" Type="TMachineAxis">
+            <ImageFile DefaultValue="Images\XPartC713CF9B4B007470.osd" />
+            <VisualProperties Use3DModelColors="True">
+              <Visible DefaultValue="True" />
+            </VisualProperties>
+          </SCType>
+          <SCType ID="XPartC7EBE5E326C7E996" Caption="XPartC7EBE5E326C7E996" Type="TMachineAxis">
+            <ImageFile DefaultValue="Images\XPartC7EBE5E326C7E996.osd" />
+            <VisualProperties Use3DModelColors="True">
+              <Visible DefaultValue="True" />
+            </VisualProperties>
+          </SCType>
+          <SCType ID="WorkpieceWorkpieceWrapper" Caption="Workpiece Wrapper" Type="TMachineNode">
+            <SCType ID="Workpiece" Caption="Workpiece" Type="TWorkpieceHolderNode" />
+          </SCType>
+        </SCType>
+        <SCType ID="YPartC4FFA0A98E5441EF" Caption="YPartC4FFA0A98E5441EF" Type="TMachineAxis">
+          <ImageFile DefaultValue="Images\YPartC4FFA0A98E5441EF.osd" />
+          <VisualProperties Use3DModelColors="True">
+            <Visible DefaultValue="True" />
+          </VisualProperties>
+        </SCType>
+        <Matrix>
+          <SCType ID="T1" Type="TTranslateX" DefaultValue="-160.123456789" />
+          <SCType ID="T2" Type="TTranslateY" DefaultValue="125.125" />
+          <SCType ID="T3" Type="TTranslateZ" DefaultValue="-449.11111111112" />
+        </Matrix>
+      </SCType>
+    </Schema>
+    <GUID DefaultValue="{75ca074a-22b8-476b-b9d0-601a2bc90a88}" />
+    <Name DefaultValue="MM_772a45664eec40bfb518478b5682f5f9" />
+    <Image DefaultValue="Preview.bmp" />
+    <Group DefaultValue="Milling" />
+    <MachineStateParameters>
+      <SCType ID="AxisZPos" Caption="Axis Z Position" Type="TMachineStateParameter">
+        <Address DefaultValue="Z" />
+        <Min DefaultValue="-500" />
+        <Max DefaultValue="500" />
+        <Group DefaultValue="LinearAxis" />
+        <Priority DefaultValue="0" />
+        <Order DefaultValue="4" />
+      </SCType>
+      <SCType ID="AxisYPos" Caption="Axis Y Position" Type="TMachineStateParameter">
+        <Address DefaultValue="Y" />
+        <Min DefaultValue="-500" />
+        <Max DefaultValue="500" />
+        <Group DefaultValue="LinearAxis" />
+        <Priority DefaultValue="0" />
+        <Order DefaultValue="5" />
+      </SCType>
+      <SCType ID="AxisXPos" Caption="Axis X Position" Type="TMachineStateParameter">
+        <Address DefaultValue="X" />
+        <Min DefaultValue="-500" />
+        <Max DefaultValue="500" />
+        <Group DefaultValue="LinearAxis" />
+        <Priority DefaultValue="0" />
+        <Order DefaultValue="6" />
+      </SCType>
+    </MachineStateParameters>
+    <SCType ID="MachineMakerVersion" Type="String" DefaultValue="20.0.1.7" Enabled="False" IsNightBuildVersion="False" />
+  </SCType>
+  <SCType ID="SchemeContentHash" Type="String" Enabled="False" DefaultValue="7ed23e1e8540aadf0bf5623e1d8a083710cd28feab195fe2e345e8a319b336f4" />
+</SCCollection>

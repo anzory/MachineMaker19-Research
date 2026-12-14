@@ -1,0 +1,16 @@
+[
+  {
+    "comment": "7696807054",
+    "referencePoints": {"frame":"assembly-zero","units":"mm","spindleFace":[125,-40,525],"tableCenter":[-35,85,75]},
+    "workpieceBase": [-160,125,-450],
+    "firstBase": {"X":[-113,74,-469],"Z":[12,-7,25]}
+  },
+  {
+    "comment": "7696838427",
+    "referencePoints": {"frame":"assembly-zero","units":"mm","spindleFace":[125,-60,480],"tableCenter":[-35,90,65]},
+    "workpieceBase": [-160,150,-415],
+    "firstBase": {"X":[-113,94,-424],"Z":[12,13,70]},
+    "parameters": [40,30,-50],
+    "toolMinusWorkpiece": [200,-120,365]
+  }
+]

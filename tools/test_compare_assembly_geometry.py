@@ -59,6 +59,26 @@ def ch_hulls(*hulls):
 
 @unittest.skipIf(numpy is None, "NumPy is unavailable")
 class ComparisonTests(unittest.TestCase):
+    def test_line_axes_with_and_without_complete_segments(self):
+        from verify_line_axes import line_sample
+
+        # Each stream has one Begin/End block and one snap, including empty cases.
+        counts = {1: [None, None, 1, None, 2],
+                  2: [None, None, 2, 3, 4],
+                  3: [None, None, 1, 2, 3]}
+        for mode, expected in counts.items():
+            for count, total in enumerate(expected):
+                with self.subTest(mode=mode, count=count):
+                    data = line_sample(mode, count)
+                    if total is None:
+                        with self.assertRaisesRegex(ValueError, "Invalid OSD primitive or vertex count"):
+                            comparison.read_osd(data)
+                        continue
+                    triangles, segments, _, snaps = comparison.read_osd(data)
+                    self.assertFalse(triangles)
+                    self.assertEqual(segments.total(), total)
+                    self.assertEqual(snaps, dict(points=1, lines=0, arcs=0))
+
     def test_only_complete_surface_blocks_are_permuted(self):
         first, second = (4, (A, B, C)), (5, (A, B, C, D))
         lines = (1, (A, D))

@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    {"id": "Base", "parent": null},
+    {"id": "X", "parent": "Y"},
+    {"id": "Y", "parent": "Base"},
+    {"id": "Z", "parent": "Base"}
+  ],
+  "bindings": [
+    {"nodeId": "/Items/2", "target": "Z"},
+    {"nodeId": "/Items/1", "target": "Y"},
+    {"nodeId": "/Items/0/Items/0", "target": "X"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "mm.assembly/1",
+  "units": "mm",
+  "nodes": [
+    {"id": "", "parent": null, "name": "Mill", "model": null},
+    {"id": "/Items/0", "parent": "", "name": "Table", "model": null},
+    {"id": "/Items/0/Items/0", "parent": "/Items/0", "name": "Carriage", "model": "images/slide.osd"},
+    {"id": "/Items/1", "parent": "", "name": "Carriage", "model": "images/slide.osd"},
+    {"id": "/Items/2", "parent": "", "name": "Head", "model": "images/head.osd"}
+  ],
+  "models": [
+    {"path": "images/slide.osd", "sha256": null, "ch": "not_requested"},
+    {"path": "images/head.osd", "sha256": null, "ch": "not_requested"}
+  ],
+  "diagnostics": [{"code": "missing_osd", "line": null}]
+}
