@@ -1,0 +1,22 @@
+{
+  "id": "machine.card",
+  "revision": 1,
+  "title": "Как вернуть превью и группу станка в окне выбора SprutCAM",
+  "codes": [
+    "card-image-unset",
+    "card-image-missing",
+    "card-group-unset"
+  ],
+  "scope": "Карточка AbstractMachine в окне «Станки». Коды предупреждений относятся к sprutmm validate. В MachineMakerMcp тему можно найти по ID.",
+  "versions": [
+    "SprutCAM 20.4.1"
+  ],
+  "explanation": "Окно выбора может показывать «picture not found» и группу «Неизвестно», даже когда геометрия загружается. Для карточки проверьте Image и Group непосредственно внутри SCType с Type=\"AbstractMachine\". Значение Image указывает на изображение карточки. Schema/ImageFile задаёт геометрию станка.",
+  "example": "Если фрезерный станок имеет изображение Preview.bmp рядом с XML, добавьте <Image DefaultValue=\"Preview.bmp\" /> и <Group DefaultValue=\"Milling\" />. В проверке с BMP после повторного открытия появились превью и группа «Фрезерный».",
+  "actions": [
+    "При card-image-unset проверьте, задано ли превью вместо штатной заглушки. При card-image-missing проверьте имя и наличие файла по пути из Image. При переносе комплекта сохраните взаимное расположение файлов.",
+    "При card-group-unset выберите подходящую группу из TMachineGroup для своей версии. Значение Milling относится к фрезерному станку.",
+    "Сохраните копию схемы с пересчётом SchemeContentHash штатным сериализатором. Сохраните ссылки на OSD. Обновите список станков, заново выберите схему и проверьте изображение и группу."
+  ],
+  "verification": "https://github.com/Dizory/MachineMaker19-Research/pull/1#issuecomment-7695815191"
+}
