@@ -1,0 +1,20 @@
+{
+  "id": "swiss.tool1_enabled",
+  "revision": 1,
+  "title": "Swiss. Почему оба гнезда №11 исчезают из списка при отключении Tool1",
+  "codes": [],
+  "scope": "MM-08. Проверены Swiss_I0_D0.xml и Swiss_I45_D0.xml для версии 20, углы I/D 0°/0° и 45°/0°, толщина 10 мм. В исходной группе AxialTools включена только Tool1. Одна установка, пустой список инструментов проекта.",
+  "versions": [
+    "SprutCAM 20.4.1",
+    "SCConsole 20.0.6.0"
+  ],
+  "explanation": "В этих схемах общий флаг MachineDimensions.AxialTools.Tool1.Enabled управляет присутствием в ToolPieceConnector основного MainAxialTool1 и встречного CounterAxialTool1. При False исчезают оба ID. В XMLProp сохраняются ActiveNode, ToolNumber=11 и каналы 0 и 1. Доступность гнезда в списке проверяется по его Id. Для проверки гнезда активной операции сравните полные матрицы инструмента и гнёзд, см. swiss.operation_channel.",
+  "example": "В двух сеансах на каждой схеме получили одинаковую последовательность. При True список содержит ODTurnTool1, MainAxialTool1, CounterAxialTool1 и SubSpindle. При False остаются ODTurnTool1 и SubSpindle. После возврата True восстанавливаются все четыре ID, их имена и порядок. При отключении по индексу 1 вместо MainAxialTool1 читается SubSpindle.",
+  "actions": [
+    "Для воспроизведения используйте отдельный сеанс SCConsole и копию схемы без инструментов в проекте. Сверьте путь к схеме, XMLNodeName и GUID активного проекта. У двух проверенных схем GUID общий.",
+    "Внутри CAM у активного проекта прочитайте Machine.ToolPieceConnectorsCount и перечислите Machine.ToolPieceConnector[i].Id и Name от нуля до count − 1. Ищите гнездо по Id. После смены конфигурации индекс может указывать на другое гнездо.",
+    "В тестовом проекте задайте Machine.XMLProp.Str[\"MachineDimensions.AxialTools.Tool1.Enabled\"] = \"False\" и вызовите ICamApiProject.LoadMachineFromXmlProp. Проверьте результат вызова, заново получите проект и перечитайте список. Сопоставьте его с вычисленными значениями Enabled обеих ветвей через XMLProp.CStr.",
+    "Верните True, повторите загрузку и чтение и сравните с исходным списком. На другой схеме или версии повторите опыт. О чтении сохранённого ConnectorID см. swiss.tool_connectors."
+  ],
+  "verification": "https://github.com/Dizory/MachineMaker19-Research/pull/1#issuecomment-7686380385"
+}
