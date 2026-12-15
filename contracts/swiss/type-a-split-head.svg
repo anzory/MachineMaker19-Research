@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="940" viewBox="0 0 1260 940" role="img" aria-labelledby="title description">
+<title id="title">Swiss Type A. Две части головки ручной оси B</title>
+<desc id="description">В системе X1 вид с положительной стороны X. Поворотный выступ с гнездом №11 поворачивается против часовой стрелки. Неподвижная щека позади него. Точка №7 перекрыта при 0 и 45,25 градуса. Вид с положительной стороны Z показывает осевой зазор 0,5 мм.</desc>
+<g font-family="Arial, sans-serif">
+<rect x="0" y="0" width="1260" height="940" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1260" height="77" fill="#142e43" stroke="none" stroke-width="1"/>
+<text x="36" y="49" fill="#ffffff" font-size="32" font-weight="700" text-anchor="start">Swiss Type A   /   Раздельная головка</text>
+<text x="1224" y="48" fill="#d9e7f3" font-size="21" font-weight="400" text-anchor="end">Ручная ось B     •     Система X1     •     мм</text>
+<text x="36" y="117" fill="#142e43" font-size="23" font-weight="700" text-anchor="start">Вид со стороны +X</text>
+<rect x="406" y="101" width="23" height="17" fill="#ffda91" stroke="#884600" stroke-width="1"/>
+<text x="438" y="117" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">Щека на X1</text>
+<rect x="629" y="101" width="23" height="17" fill="#9fd3f7" stroke="#1465a4" stroke-width="1"/>
+<text x="661" y="117" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">Поворотная часть на B</text>
+<circle cx="969" cy="110" r="7" stroke="#884600" stroke-width="2.6" fill="#ffffff" stroke-dasharray="4.4 2.9"/>
+<text x="985" y="117" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">Точка за деталью</text>
+<path d="M35,140 L1225,140" stroke="#cfdee8" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<g id="view-0">
+<path d="M95,413.116 L95.764,430.008 L105.683,441.317 L116.992,451.236 L133.884,452 L148.892,452 L162.349,452 L174.888,452 L187,452 L199.112,452 L211.651,452 L225.108,452 L240.116,452 L257.008,451.236 L268.317,441.317 L278.236,430.008 L279,413.116 L279,398.108 L279,384.651 L279,372.112 L279,360 L279,347.888 L279,335.349 L279,321.892 L279,306.884 L278.236,289.992 L268.317,278.683 L257.008,268.764 L240.116,268 L225.108,268 L211.651,268 L199.112,268 L187,268 L174.888,268 L162.349,268 L148.892,268 L133.884,268 L116.992,268.764 L105.683,278.683 L95.764,289.992 L95,306.884 L95,321.892 L95,335.349 L95,347.888 L95,360 L95,372.112 L95,384.651 L95,398.108Z M152.5,360 L152.795,355.497 L153.676,351.071 L155.126,346.797 L157.122,342.75 L159.629,338.998 L162.605,335.605 L165.998,332.629 L169.75,330.122 L173.797,328.126 L178.071,326.676 L182.497,325.795 L187,325.5 L191.503,325.795 L195.929,326.676 L200.203,328.126 L204.25,330.122 L208.002,332.629 L211.395,335.605 L214.371,338.998 L216.878,342.75 L218.874,346.797 L220.324,351.071 L221.205,355.497 L221.5,360 L221.205,364.503 L220.324,368.929 L218.874,373.203 L216.878,377.25 L214.371,381.002 L211.395,384.395 L208.002,387.371 L204.25,389.878 L200.203,391.874 L195.929,393.324 L191.503,394.205 L187,394.5 L182.497,394.205 L178.071,393.324 L173.797,391.874 L169.75,389.878 L165.998,387.371 L162.605,384.395 L159.629,381.002 L157.122,377.25 L155.126,373.203 L153.676,368.929 L152.795,364.503Z" stroke="#884600" stroke-width="1.9" fill="#ffda91" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M100.75,360 L101.488,371.258 L103.689,382.323 L107.315,393.006 L112.305,403.125 L118.573,412.506 L126.012,420.988 L134.494,428.427 L143.875,434.695 L153.994,439.685 L164.677,443.311 L175.742,445.512 L187,446.25 L198.726,449.068 L210.104,446.224 L221.532,443.367 L233.417,440.396 L246.232,437.192 L260.6,433.6 L277.433,429.392 L298.198,424.2 L325.51,417.373 L364.624,407.594 L371,384.224 L371,360 L371,335.776 L364.624,312.406 L325.51,302.627 L298.198,295.8 L277.433,290.608 L260.6,286.4 L246.232,282.808 L233.417,279.604 L221.532,276.633 L210.104,273.776 L198.726,270.932 L187,268 L175.742,274.488 L164.677,276.689 L153.994,280.315 L143.875,285.305 L134.494,291.573 L126.012,299.012 L118.573,307.494 L112.305,316.875 L107.315,326.994 L103.689,337.677 L101.488,348.742Z M152.5,360 L152.795,355.497 L153.676,351.071 L155.126,346.797 L157.122,342.75 L159.629,338.998 L162.605,335.605 L165.998,332.629 L169.75,330.122 L173.797,328.126 L178.071,326.676 L182.497,325.795 L187,325.5 L191.503,325.795 L195.929,326.676 L200.203,328.126 L204.25,330.122 L208.002,332.629 L211.395,335.605 L214.371,338.998 L216.878,342.75 L218.874,346.797 L220.324,351.071 L221.205,355.497 L221.5,360 L221.205,364.503 L220.324,368.929 L218.874,373.203 L216.878,377.25 L214.371,381.002 L211.395,384.395 L208.002,387.371 L204.25,389.878 L200.203,391.874 L195.929,393.324 L191.503,394.205 L187,394.5 L182.497,394.205 L178.071,393.324 L173.797,391.874 L169.75,389.878 L165.998,387.371 L162.605,384.395 L159.629,381.002 L157.122,377.25 L155.126,373.203 L153.676,368.929 L152.795,364.503Z" stroke="#1465a4" stroke-width="1.9" fill="#9fd3f7" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M141,360 L233,360" stroke="#465e72" stroke-width="1.2" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<path d="M187,314 L187,406" stroke="#465e72" stroke-width="1.2" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<text x="194" y="353" fill="#142e43" font-size="17" font-weight="700" text-anchor="start">B</text>
+<path d="M279,345.625 L260,377.625" stroke="#884600" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="255" y="395.625" fill="#884600" font-size="20" font-weight="700" text-anchor="middle">№7</text>
+<circle cx="279" cy="345.625" r="7" stroke="#884600" stroke-width="2.6" fill="#ffffff" stroke-dasharray="4.4 2.9"/>
+<path d="M371,351.375 L371,268 L353,268" stroke="#1465a4" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="348" y="274" fill="#1465a4" font-size="20" font-weight="700" text-anchor="end">№11</text>
+<circle cx="371" cy="351.375" r="7" stroke="#ffffff" stroke-width="2.6" fill="#1465a4"/>
+<path d="M75,220 L124,220" stroke="#142e43" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M124,220 L113.956,224.485 L113.956,215.515Z" stroke="#142e43" stroke-width="1" fill="#142e43" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M75,220 L75,176" stroke="#142e43" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M75,176 L79.485,186.044 L70.515,186.044Z" stroke="#142e43" stroke-width="1" fill="#142e43" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="130" y="226" fill="#142e43" font-size="17" font-weight="700" text-anchor="start">+Y</text>
+<text x="66" y="181" fill="#142e43" font-size="17" font-weight="700" text-anchor="end">+Z</text>
+<text x="213" y="516" fill="#142e43" font-size="25" font-weight="700" text-anchor="middle">B = 0°</text>
+</g>
+<g id="view-1">
+<path d="M421,167 L421,530" stroke="#cfdee8" stroke-width="1.4" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M505,413.116 L505.764,430.008 L515.683,441.317 L526.992,451.236 L543.884,452 L558.892,452 L572.349,452 L584.888,452 L597,452 L609.112,452 L621.651,452 L635.108,452 L650.116,452 L667.008,451.236 L678.317,441.317 L688.236,430.008 L689,413.116 L689,398.108 L689,384.651 L689,372.112 L689,360 L689,347.888 L689,335.349 L689,321.892 L689,306.884 L688.236,289.992 L678.317,278.683 L667.008,268.764 L650.116,268 L635.108,268 L621.651,268 L609.112,268 L597,268 L584.888,268 L572.349,268 L558.892,268 L543.884,268 L526.992,268.764 L515.683,278.683 L505.764,289.992 L505,306.884 L505,321.892 L505,335.349 L505,347.888 L505,360 L505,372.112 L505,384.651 L505,398.108Z M562.5,360 L562.795,355.497 L563.676,351.071 L565.126,346.797 L567.122,342.75 L569.629,338.998 L572.605,335.605 L575.998,332.629 L579.75,330.122 L583.797,328.126 L588.071,326.676 L592.497,325.795 L597,325.5 L601.503,325.795 L605.929,326.676 L610.203,328.126 L614.25,330.122 L618.002,332.629 L621.395,335.605 L624.371,338.998 L626.878,342.75 L628.874,346.797 L630.324,351.071 L631.205,355.497 L631.5,360 L631.205,364.503 L630.324,368.929 L628.874,373.203 L626.878,377.25 L624.371,381.002 L621.395,384.395 L618.002,387.371 L614.25,389.878 L610.203,391.874 L605.929,393.324 L601.503,394.205 L597,394.5 L592.497,394.205 L588.071,393.324 L583.797,391.874 L579.75,389.878 L575.998,387.371 L572.605,384.395 L569.629,381.002 L567.122,377.25 L565.126,373.203 L563.676,368.929 L562.795,364.503Z" stroke="#884600" stroke-width="1.9" fill="#ffda91" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M536.279,421.253 L544.793,428.655 L554.201,434.882 L564.342,439.828 L575.041,443.408 L586.115,445.56 L597.376,446.249 L608.631,445.462 L619.686,443.213 L630.354,439.54 L640.451,434.506 L649.804,428.197 L658.253,420.721 L668.51,414.378 L674.5,404.295 L680.517,394.168 L686.774,383.635 L693.521,372.279 L701.085,359.546 L709.947,344.629 L720.879,326.227 L735.258,302.024 L755.85,267.361 L743.742,246.38 L726.539,229.326 L709.335,212.272 L688.249,200.347 L653.768,221.241 L629.691,235.831 L611.385,246.923 L596.546,255.915 L583.879,263.59 L572.582,270.436 L562.105,276.784 L552.03,282.889 L542,288.967 L531.663,295.231 L528.345,307.793 L522.118,317.201 L517.172,327.342 L513.592,338.041 L511.44,349.115 L510.751,360.376 L511.538,371.631 L513.787,382.686 L517.46,393.354 L522.494,403.451 L528.803,412.804Z M572.711,384.501 L569.721,381.121 L567.198,377.38 L565.184,373.342 L563.715,369.075 L562.815,364.652 L562.5,360.151 L562.776,355.646 L563.637,351.216 L565.069,346.937 L567.047,342.881 L569.538,339.117 L572.499,335.711 L575.879,332.721 L579.62,330.198 L583.658,328.184 L587.925,326.715 L592.348,325.815 L596.849,325.5 L601.354,325.776 L605.784,326.637 L610.063,328.069 L614.119,330.047 L617.883,332.538 L621.289,335.499 L624.279,338.879 L626.802,342.62 L628.816,346.658 L630.285,350.925 L631.185,355.348 L631.5,359.849 L631.224,364.354 L630.363,368.784 L628.931,373.063 L626.953,377.119 L624.462,380.883 L621.501,384.289 L618.121,387.279 L614.38,389.802 L610.342,391.816 L606.075,393.285 L601.652,394.185 L597.151,394.5 L592.646,394.224 L588.216,393.363 L583.937,391.931 L579.881,389.953 L576.117,387.462Z" stroke="#1465a4" stroke-width="1.9" fill="#9fd3f7" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M551,360 L643,360" stroke="#465e72" stroke-width="1.2" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<path d="M597,314 L597,406" stroke="#465e72" stroke-width="1.2" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<text x="604" y="353" fill="#142e43" font-size="17" font-weight="700" text-anchor="start">B</text>
+<path d="M689,345.625 L724,380.625 L741,380.625" stroke="#884600" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="747" y="387.625" fill="#884600" font-size="20" font-weight="700" text-anchor="start">№7</text>
+<circle cx="689" cy="345.625" r="7" stroke="#884600" stroke-width="2.6" fill="#ffffff" stroke-dasharray="4.4 2.9"/>
+<path d="M720.413,223.254 L692.413,181 L673,181" stroke="#1465a4" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="668" y="187" fill="#1465a4" font-size="20" font-weight="700" text-anchor="end">№11</text>
+<circle cx="720.413" cy="223.254" r="7" stroke="#ffffff" stroke-width="2.6" fill="#1465a4"/>
+<path d="M798.059,325.487 A204 204 0 0 0 747.68,222.481" stroke="#006d67" stroke-width="3" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M747.68,222.481 L760.514,228.075 L752.081,235.772Z" stroke="#006d67" stroke-width="1" fill="#006d67" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="623" y="516" fill="#142e43" font-size="25" font-weight="700" text-anchor="middle">B = 45,25°</text>
+</g>
+<g id="view-2">
+<path d="M831,167 L831,530" stroke="#cfdee8" stroke-width="1.4" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M915,413.116 L915.764,430.008 L925.683,441.317 L936.992,451.236 L953.884,452 L968.892,452 L982.349,452 L994.888,452 L1007,452 L1019.112,452 L1031.651,452 L1045.108,452 L1060.116,452 L1077.008,451.236 L1088.317,441.317 L1098.236,430.008 L1099,413.116 L1099,398.108 L1099,384.651 L1099,372.112 L1099,360 L1099,347.888 L1099,335.349 L1099,321.892 L1099,306.884 L1098.236,289.992 L1088.317,278.683 L1077.008,268.764 L1060.116,268 L1045.108,268 L1031.651,268 L1019.112,268 L1007,268 L994.888,268 L982.349,268 L968.892,268 L953.884,268 L936.992,268.764 L925.683,278.683 L915.764,289.992 L915,306.884 L915,321.892 L915,335.349 L915,347.888 L915,360 L915,372.112 L915,384.651 L915,398.108Z M972.5,360 L972.795,355.497 L973.676,351.071 L975.126,346.797 L977.122,342.75 L979.629,338.998 L982.605,335.605 L985.998,332.629 L989.75,330.122 L993.797,328.126 L998.071,326.676 L1002.497,325.795 L1007,325.5 L1011.503,325.795 L1015.929,326.676 L1020.203,328.126 L1024.25,330.122 L1028.002,332.629 L1031.395,335.605 L1034.371,338.998 L1036.878,342.75 L1038.874,346.797 L1040.324,351.071 L1041.205,355.497 L1041.5,360 L1041.205,364.503 L1040.324,368.929 L1038.874,373.203 L1036.878,377.25 L1034.371,381.002 L1031.395,384.395 L1028.002,387.371 L1024.25,389.878 L1020.203,391.874 L1015.929,393.324 L1011.503,394.205 L1007,394.5 L1002.497,394.205 L998.071,393.324 L993.797,391.874 L989.75,389.878 L985.998,387.371 L982.605,384.395 L979.629,381.002 L977.122,377.25 L975.126,373.203 L973.676,368.929 L972.795,364.503Z" stroke="#884600" stroke-width="1.9" fill="#ffda91" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M1007,446.25 L1018.258,445.512 L1029.323,443.311 L1040.006,439.685 L1050.125,434.695 L1059.506,428.427 L1067.988,420.988 L1075.427,412.506 L1081.695,403.125 L1086.685,393.006 L1090.311,382.323 L1092.512,371.258 L1093.25,360 L1096.068,348.274 L1093.224,336.896 L1090.367,325.468 L1087.396,313.583 L1084.192,300.768 L1080.6,286.4 L1076.392,269.567 L1071.2,248.802 L1064.373,221.49 L1054.594,182.376 L1031.224,176 L1007,176 L982.776,176 L959.406,182.376 L949.627,221.49 L942.8,248.802 L937.608,269.567 L933.4,286.4 L929.808,300.768 L926.604,313.583 L923.633,325.468 L920.776,336.896 L917.932,348.274 L915,360 L921.488,371.258 L923.689,382.323 L927.315,393.006 L932.305,403.125 L938.573,412.506 L946.012,420.988 L954.494,428.427 L963.875,434.695 L973.994,439.685 L984.677,443.311 L995.742,445.512Z M1007,394.5 L1002.497,394.205 L998.071,393.324 L993.797,391.874 L989.75,389.878 L985.998,387.371 L982.605,384.395 L979.629,381.002 L977.122,377.25 L975.126,373.203 L973.676,368.929 L972.795,364.503 L972.5,360 L972.795,355.497 L973.676,351.071 L975.126,346.797 L977.122,342.75 L979.629,338.998 L982.605,335.605 L985.998,332.629 L989.75,330.122 L993.797,328.126 L998.071,326.676 L1002.497,325.795 L1007,325.5 L1011.503,325.795 L1015.929,326.676 L1020.203,328.126 L1024.25,330.122 L1028.002,332.629 L1031.395,335.605 L1034.371,338.998 L1036.878,342.75 L1038.874,346.797 L1040.324,351.071 L1041.205,355.497 L1041.5,360 L1041.205,364.503 L1040.324,368.929 L1038.874,373.203 L1036.878,377.25 L1034.371,381.002 L1031.395,384.395 L1028.002,387.371 L1024.25,389.878 L1020.203,391.874 L1015.929,393.324 L1011.503,394.205Z" stroke="#1465a4" stroke-width="1.9" fill="#9fd3f7" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M961,360 L1053,360" stroke="#465e72" stroke-width="1.2" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<path d="M1007,314 L1007,406" stroke="#465e72" stroke-width="1.2" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<text x="1014" y="353" fill="#142e43" font-size="17" font-weight="700" text-anchor="start">B</text>
+<path d="M1099,345.625 L1134,380.625 L1151,380.625" stroke="#884600" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="1157" y="387.625" fill="#884600" font-size="20" font-weight="700" text-anchor="start">№7</text>
+<circle cx="1099" cy="345.625" r="7" stroke="#ffffff" stroke-width="2.6" fill="#884600"/>
+<path d="M998.375,176 L1029,157 L1091,157" stroke="#1465a4" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="1097" y="163" fill="#1465a4" font-size="20" font-weight="700" text-anchor="start">№11</text>
+<circle cx="998.375" cy="176" r="7" stroke="#ffffff" stroke-width="2.6" fill="#1465a4"/>
+<text x="1033" y="516" fill="#142e43" font-size="25" font-weight="700" text-anchor="middle">B = 90°</text>
+</g>
+<path d="M35,550 L1225,550" stroke="#cfdee8" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="36" y="590" fill="#142e43" font-size="23" font-weight="700" text-anchor="start">Вид со стороны +Z при B = 0°</text>
+<rect x="150" y="625" width="384" height="120" fill="#ffda91" stroke="#884600" stroke-width="1.6"/>
+<path d="M270,625 L270,745" stroke="#465e72" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M414,625 L414,745" stroke="#465e72" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M534,685 L558,685" stroke="#884600" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<circle cx="534" cy="685" r="7" stroke="#ffffff" stroke-width="2.6" fill="#884600"/>
+<text x="566" y="692" fill="#884600" font-size="20" font-weight="700" text-anchor="start">№7</text>
+<text x="461" y="692" fill="#884600" font-size="19" font-weight="700" text-anchor="middle">Щека</text>
+<rect x="162" y="751" width="564" height="120" fill="#9fd3f7" stroke="#1465a4" stroke-width="1.6"/>
+<path d="M270,751 L270,871" stroke="#465e72" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M414,751 L414,871" stroke="#465e72" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M726,811 L750,811" stroke="#1465a4" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<circle cx="726" cy="811" r="7" stroke="#ffffff" stroke-width="2.6" fill="#1465a4"/>
+<text x="758" y="818" fill="#1465a4" font-size="20" font-weight="700" text-anchor="start">№11</text>
+<text x="461" y="818" fill="#1465a4" font-size="19" font-weight="700" text-anchor="middle">Выступ</text>
+<path d="M342,608 L342,899" stroke="#465e72" stroke-width="1.4" fill="none" fill-rule="evenodd" stroke-linejoin="round" stroke-dasharray="12 4 2 4"/>
+<text x="352" y="897" fill="#142e43" font-size="19" font-weight="700" text-anchor="start">B</text>
+<path d="M656,630 L705,630" stroke="#142e43" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M705,630 L694.956,634.485 L694.956,625.515Z" stroke="#142e43" stroke-width="1" fill="#142e43" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M656,630 L656,674" stroke="#142e43" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M656,674 L651.515,663.956 L660.485,663.956Z" stroke="#142e43" stroke-width="1" fill="#142e43" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="711" y="636" fill="#142e43" font-size="17" font-weight="700" text-anchor="start">+Y</text>
+<text x="647" y="676" fill="#142e43" font-size="17" font-weight="700" text-anchor="end">+X</text>
+<path d="M72,745 L145,745" stroke="#142e43" stroke-width="1.2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M72,751 L157,751" stroke="#142e43" stroke-width="1.2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M86,695 L86,745" stroke="#142e43" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M86,745 L81.515,734.956 L90.485,734.956Z" stroke="#142e43" stroke-width="1" fill="#142e43" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M86,801 L86,751" stroke="#142e43" stroke-width="2" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M86,751 L90.485,761.044 L81.515,761.044Z" stroke="#142e43" stroke-width="1" fill="#142e43" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="86" y="681" fill="#142e43" font-size="20" font-weight="700" text-anchor="middle">0,5 мм</text>
+<path d="M811,580 L811,888" stroke="#cfdee8" stroke-width="1.6" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="845" y="600" fill="#142e43" font-size="23" font-weight="700" text-anchor="start">Положение гнёзд в X1</text>
+<text x="845" y="642" fill="#884600" font-size="20" font-weight="700" text-anchor="start">№7   Фиксировано на щеке</text>
+<text x="845" y="672" fill="#142e43" font-size="20" font-weight="400" text-anchor="start">[7,25   /   −9,25   /   40,25]</text>
+<text x="845" y="720" fill="#1465a4" font-size="20" font-weight="700" text-anchor="start">№11   Поворачивается с B</text>
+<text x="845" y="755" fill="#48637a" font-size="18" font-weight="700" text-anchor="start">B</text>
+<text x="1034" y="755" fill="#48637a" font-size="18" font-weight="700" text-anchor="end">X</text>
+<text x="1128" y="755" fill="#48637a" font-size="18" font-weight="700" text-anchor="end">Y</text>
+<text x="1222" y="755" fill="#48637a" font-size="18" font-weight="700" text-anchor="end">Z</text>
+<path d="M845,765 L1222,765" stroke="#cfdee8" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="845" y="788" fill="#142e43" font-size="18" font-weight="700" text-anchor="start">0°</text>
+<text x="1034" y="788" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">17,750</text>
+<text x="1128" y="788" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">6,750</text>
+<text x="1222" y="788" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">39,250</text>
+<path d="M845,799 L1222,799" stroke="#cfdee8" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="845" y="822" fill="#142e43" font-size="18" font-weight="700" text-anchor="start">45,25°</text>
+<text x="1034" y="822" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">17,750</text>
+<text x="1128" y="822" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">−3,787</text>
+<text x="1222" y="822" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">61,532</text>
+<path d="M845,833 L1222,833" stroke="#cfdee8" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linejoin="round"/>
+<text x="845" y="856" fill="#142e43" font-size="18" font-weight="700" text-anchor="start">90°</text>
+<text x="1034" y="856" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">17,750</text>
+<text x="1128" y="856" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">−26,750</text>
+<text x="1222" y="856" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">69,750</text>
+<rect x="0" y="905" width="1260" height="35" fill="#eaf2f7" stroke="none" stroke-width="1"/>
+<text x="36" y="929" fill="#48637a" font-size="17" font-weight="400" text-anchor="start">Контуры по сеткам OSD. Указаны центры гнёзд. Положения рассчитаны без движения в CAM.</text>
+</g>
+</svg>

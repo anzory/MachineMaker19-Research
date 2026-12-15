@@ -13,9 +13,28 @@ param(
     [string] $SwissPairFolder,
     [switch] $SwissAnglePrecision,
     [switch] $SwissDimensionPrecision,
+    [switch] $SwissImageStages,
+    [switch] $SwissHolderStages,
+    [ValidateRange(0,2)] [int] $SwissHolderProfile,
+    [ValidateRange(0,3)] [int] $SwissFacetDimensions,
     [switch] $SwissFixedProbe
 )
 $ErrorActionPreference = 'Stop'
+$facetCase = $PSBoundParameters.ContainsKey('SwissFacetDimensions')
+if ($SwissHolderStages -and !$facetCase) { throw 'Holder stages require a Swiss facet profile' }
+$holderProfileArgs = @{}
+if ($PSBoundParameters.ContainsKey('SwissHolderProfile')) {
+    if (!$SwissHolderStages -or !$facetCase) {
+        throw 'A Swiss holder profile requires holder stages and facet dimensions'
+    }
+    $holderProfileArgs.HolderProfile = $SwissHolderProfile
+}
+if ($SwissImageStages -and (!$SwissPairFolder -or $SwissFixedProbe)) {
+    throw 'Image stages require the two synthetic Swiss images'
+}
+if ($facetCase -and (!$SwissPairFolder -or $SwissDimensionPrecision -or $SwissAnglePrecision -or $SwissFixedProbe)) {
+    throw 'Select one Swiss facet dimension profile in a separate folder'
+}
 if ($SwissFixedProbe -and (!$SwissPairFolder -or $SwissDimensionPrecision -or $SwissAnglePrecision)) {
     throw 'The Fixed probe requires a separate folder with synthetic Twin inputs'
 }
@@ -29,41 +48,16 @@ if ($SwissHolderPoses) {
     $SwissRoundTrip = $true
 }
 if ($TryB2Address -and !$SwissRoundTrip) { throw 'Use -SwissRoundTrip with -TryB2Address' }
-& "$PSScriptRoot/Probe-Template.ps1" -MachineMaker $MachineMaker -CamExe $CamExe | Out-Null
-if (!('MM19LayoutHost' -as [type])) {
-    Add-Type -TypeDefinition @'
-using System;
-using System.Reflection;
-public class MM19LayoutHost : DispatchProxy {
-    public static object Assembly;
-    public static object LoadSession;
-    public static object SaveSession;
-    public static object Mechanism;
-    protected override object Invoke(MethodInfo method, object[] args) {
-        switch (method.Name) {
-            case "get_Assembly": return Assembly;
-            case "get_LoadSession": return LoadSession;
-            case "get_SaveSession": return SaveSession;
-            case "get_Mechanism": return Mechanism;
-            case "IsLocalizableTableKey": return false;
-            case "Generate": return Guid.NewGuid().ToString((bool)args[0] ? "N" : "D");
-            case "GetEnglishStringValue": return args[0].ToString();
-            default: throw new NotSupportedException(method.Name);
-        }
-    }
-}
-'@
-}
-[IGuidGenerator]::SetInstance([Reflection.DispatchProxy]::Create([IGuidGenerator],[MM19LayoutHost]))
-[ILocalizationProvider]::SetInstance([Reflection.DispatchProxy]::Create([ILocalizationProvider],[MM19LayoutHost]))
-[MM19LayoutHost]::Assembly = [Assets.Scripts.Model.Assembly.Assembly]::new()
-[MM19LayoutHost]::LoadSession = [Assets.Scripts.Model.Assembly.AssemblyDeserializationSession]::new()
-[IAssemblyProvider]::SetInstance([Reflection.DispatchProxy]::Create([IAssemblyProvider],[MM19LayoutHost]))
+& "$PSScriptRoot/Initialize-LayoutHost.ps1" -MachineMaker $MachineMaker -CamExe $CamExe
 if ($SwissPairFolder) {
     # Private sandbox prepared by verify_swiss_pair_core.py. No triangle placeholders.
     $inputs = Join-Path $SwissPairFolder 'inputs'
     $output = New-Item -ItemType Directory -Path (Join-Path $SwissPairFolder 'schemes')
-    $cases = if ($SwissFixedProbe) {
+    $cases = if ($facetCase) {
+        $profiles = (45.25,12.5,-4.5,6.25,-8.75,23.75),(0,90,0,0,0,10),
+            (30,0,-0.1,0.2,0.3,0.1),(90,0,8.5,-17.25,32.75,10)
+        Write-Output -NoEnumerate (,$profiles[$SwissFacetDimensions])
+    } elseif ($SwissFixedProbe) {
         (0,0),(45.25,12.5)
     } elseif ($SwissDimensionPrecision) {
         (45.25,12.5,-4.5,6.25,-8.75,23.75),(0,90,0,0,0,10),(30,0,-0.1,0.2,0.3,0.1),
@@ -80,7 +74,9 @@ if ($SwissPairFolder) {
     $rows = foreach ($case in $cases) {
         $angle, $design, $x, $y, $z, $size = $case
         $dimensions = @{}
-        if ($SwissDimensionPrecision) { $dimensions = @{ MeasureCenter = @($x,$y,$z); Thickness = $size } }
+        if ($SwissDimensionPrecision -or $facetCase) {
+            $dimensions = @{ MeasureCenter = @($x,$y,$z); Thickness = $size }
+        }
         $machine = [Assets.Scripts.Model.Mechanisms.SwissType2FBMachine]::new()
         $machine.ProcessInitNodesAddressables([MM19LayoutHost]::Assembly.Mechanisms)
         $variants = @($machine.GetTemplateTypes() | Where-Object { $_.Item2 -eq 'Type A (X2 - Y)' })
@@ -91,9 +87,9 @@ if ($SwissPairFolder) {
         & "$PSScriptRoot/Probe-SwissXml.ps1" -Machine $machine -Folder $folder.FullName `
             -Variant $variants[0].Item2 -Blocks Main -HolderPoses -SocketPairs `
             -Initial $angle -Design $design -PairInputs $inputs -MeasureAngles:$SwissAnglePrecision `
-            -ProbeFixed:$SwissFixedProbe @dimensions
+            -ProbeFixed:$SwissFixedProbe -ImageStages:$SwissImageStages -HolderStages:$SwissHolderStages @dimensions @holderProfileArgs
     }
-    ConvertTo-Json -InputObject @($rows) -Depth 5 | Set-Content -LiteralPath (Join-Path $output.FullName 'poses.json') -Encoding utf8 -NoNewline
+    ConvertTo-Json -InputObject @($rows) -Depth 10 | Set-Content -LiteralPath (Join-Path $output.FullName 'poses.json') -Encoding utf8 -NoNewline
     return
 }
 $texts = @{}

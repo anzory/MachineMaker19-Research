@@ -20,7 +20,7 @@ from verify_step_geometry_mcp import expected_geometry, inspect, inventory, unch
 from verify_step_import_mcp import VERSIONS, import_step, read_package, stdio_session
 from verify_step_nested import identify
 from verify_step_units import SCALES
-from verify_swiss_draft_mcp import PARENTS, PROFILE, TOOL as PAIR, check_xml
+from verify_swiss_draft_mcp import HOLDER_READBACK, PARENTS, PROFILE, TOOL as PAIR, check_xml
 from verify_swiss_local_reference import reference
 from verify_swiss_manual_b_mcp import IDENTITY, check_matrix, multiply, rotate_about_center, setup
 from verify_swiss_placements_mcp import check_point, transform_point
@@ -123,7 +123,7 @@ def check_draft(send, root, scratch, request, geometry, models, parents, rotatin
                  sourceSha256=geometry["sourceSha256"], manifestSha256=request["manifestSha256"],
                  directory=str(directory), temporary=True, id=xml.stem, guid=guid,
                  xmlPath=str(xml), editorVersion=editor_version, editorVersionStatus="written",
-                 restoredBlockEnabled=dict(x1Turn=False, bTools1=False),
+                 restoredBlockEnabled=dict(x1Turn=False, bTools1=False), holderReadback=HOLDER_READBACK,
                  editorVerified=False, camVerified=False, motionChecked=False, chChecked=False), result)
     value = request["setup"]
     effective, center = check_xml(xml, value, editor_version, guid, seen)

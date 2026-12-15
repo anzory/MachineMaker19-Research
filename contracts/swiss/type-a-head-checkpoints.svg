@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="920" viewBox="0 0 1240 920" role="img" aria-labelledby="title desc">
+<title id="title">Swiss Type A · контрольные вершины головки</title>
+<desc id="desc">В системе X1 со стороны минус Z на левом жёлтом кубе отмечены F0, F1 и F3. На правом синем кубе со стороны плюс X точка R5 движется влево и вверх при увеличении B с 45,25 до 52 градусов.</desc>
+<rect width="1240" height="920" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#132d46">
+<rect width="1240" height="77" fill="#132d46"/>
+<text x="38" y="49" font-size="32" fill="#fff" font-weight="700" text-anchor="start">Swiss Type A   /   Четыре контрольные вершины</text>
+<text x="1202" y="48" font-size="22" fill="#ccdfeb" font-weight="400" text-anchor="end">Система X1   ·   мм</text>
+<text x="38" y="119" font-size="24" fill="#132d46" font-weight="700" text-anchor="start">01    Вид со стороны −Z</text>
+<text x="1202" y="118" font-size="21" fill="#425c70" font-weight="400" text-anchor="end">B = 45,25°     ·     Ребро куба 10 мм</text>
+<path d="M76,177 L131,177" stroke="#132d46" stroke-width="2.4"/>
+<polygon points="131,177 121.04773,172.31467 121.04773,181.68533" fill="#132d46" stroke="#132d46" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M76,177 L76,232" stroke="#132d46" stroke-width="2.4"/>
+<polygon points="76,232 80.68533,222.04773 71.31467,222.04773" fill="#132d46" stroke="#132d46" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="107" y="162" font-size="17" fill="#132d46" font-weight="700" text-anchor="start">+X</text>
+<text x="38" y="233" font-size="17" fill="#132d46" font-weight="700" text-anchor="start">+Y</text>
+<path d="M129,230 L1130,230" stroke="#849dab" stroke-width="1.6" stroke-dasharray="13 5 3 5"/>
+<text x="1140" y="237" font-size="20" fill="#425c70" font-weight="700" text-anchor="start">B</text>
+<g id="item-3">
+<polygon points="170,175 280,175 280,285 170,285" fill="#ffe296" stroke="#805009" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="225" y="237" font-size="19" fill="#805009" font-weight="700" text-anchor="middle">/Items/3</text>
+<text x="225" y="264" font-size="18" fill="#805009" font-weight="700" text-anchor="middle">X1</text>
+</g>
+<g id="item-1">
+<polygon points="500,175 610,175 610,285 500,285" fill="#b7e5cd" stroke="#11604a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="555" y="237" font-size="19" fill="#11604a" font-weight="700" text-anchor="middle">/Items/1</text>
+<text x="555" y="264" font-size="18" fill="#11604a" font-weight="700" text-anchor="middle">X1</text>
+</g>
+<g id="item-0">
+<polygon points="500,299.35807 610,299.35807 610,377.47846 500,377.47846" fill="#ffd1c9" stroke="#963325" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="500,377.47846 610,377.47846 610,454.92008 500,454.92008" fill="#f6a699" stroke="#963325" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="555" y="338" font-size="19" fill="#963325" font-weight="700" text-anchor="middle">/Items/0</text>
+<text x="555" y="424" font-size="18" fill="#963325" font-weight="700" text-anchor="middle">B</text>
+</g>
+<g id="item-2">
+<polygon points="940,299.35807 1050,299.35807 1050,377.47846 940,377.47846" fill="#bbdcff" stroke="#0059a4" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="940,377.47846 1050,377.47846 1050,454.92008 940,454.92008" fill="#86bcf4" stroke="#0059a4" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="995" y="338" font-size="19" fill="#0059a4" font-weight="700" text-anchor="middle">/Items/2</text>
+<text x="995" y="424" font-size="18" fill="#0059a4" font-weight="700" text-anchor="middle">B</text>
+</g>
+<circle cx="170" cy="175" r="8" fill="#132d46" stroke="#fff" stroke-width="2.5"/>
+<text x="158" y="156" font-size="22" fill="#132d46" font-weight="700" text-anchor="start">F0</text>
+<circle cx="280" cy="175" r="8" fill="#132d46" stroke="#fff" stroke-width="2.5"/>
+<text x="265" y="156" font-size="22" fill="#132d46" font-weight="700" text-anchor="start">F1</text>
+<circle cx="170" cy="285" r="8" fill="#132d46" stroke="#fff" stroke-width="2.5"/>
+<text x="158" y="322" font-size="22" fill="#132d46" font-weight="700" text-anchor="start">F3</text>
+<circle cx="1050" cy="299.35807" r="8" fill="#0059a4" stroke="#fff" stroke-width="2.5"/>
+<text x="1066" y="289.35807" font-size="23" fill="#0059a4" font-weight="700" text-anchor="start">R5</text>
+<text x="40" y="380" font-size="21" fill="#132d46" font-weight="700" text-anchor="start">F0 → F1    +X</text>
+<text x="40" y="413" font-size="21" fill="#132d46" font-weight="700" text-anchor="start">F0 → F3    +Y</text>
+<path d="M740,430 L850,430" stroke="#425c70" stroke-width="2"/>
+<path d="M740,424 L740,436" stroke="#425c70" stroke-width="2"/>
+<path d="M850,424 L850,436" stroke="#425c70" stroke-width="2"/>
+<text x="795" y="415" font-size="18" fill="#425c70" font-weight="400" text-anchor="middle">10 мм</text>
+<path d="M38,478 L1202,478" stroke="#beccd6" stroke-width="2"/>
+<path d="M582,505 L582,850" stroke="#beccd6" stroke-width="1.5"/>
+<text x="38" y="520" font-size="24" fill="#132d46" font-weight="700" text-anchor="start">02    Синий куб со стороны +X</text>
+<text x="38" y="552" font-size="19" fill="#425c70" font-weight="400" text-anchor="start">Торец X = 62,5 мм при B = 45,25°</text>
+<polygon points="336.8856,754.92974 421.36736,669.7075 336.14512,585.22573 251.66335,670.44797" fill="#bbdcff" stroke="#0059a4" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M176,832 L251.66335,670.44797" stroke="#425c70" stroke-width="1.8" stroke-dasharray="6 5"/>
+<circle cx="251.66335" cy="670.44797" r="8" fill="#0059a4" stroke="#fff" stroke-width="2.5"/>
+<text x="234.66335" y="657.44797" font-size="22" fill="#0059a4" font-weight="700" text-anchor="end">R5</text>
+<text x="335" y="680" font-size="19" fill="#0059a4" font-weight="700" text-anchor="middle">/Items/2</text>
+<path d="M176,832 L257,832" stroke="#132d46" stroke-width="2.4"/>
+<polygon points="257,832 247.04773,827.31467 247.04773,836.68533" fill="#132d46" stroke="#132d46" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M176,832 L176,754" stroke="#132d46" stroke-width="2.4"/>
+<polygon points="176,754 171.31467,763.95227 180.68533,763.95227" fill="#132d46" stroke="#132d46" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="176" cy="832" r="5" fill="#132d46" stroke="#fff" stroke-width="2.5"/>
+<text x="133" y="768" font-size="19" fill="#132d46" font-weight="700" text-anchor="start">+Z</text>
+<text x="266" y="838" font-size="19" fill="#132d46" font-weight="700" text-anchor="start">+Y</text>
+<text x="158" y="839" font-size="19" fill="#132d46" font-weight="700" text-anchor="end">Ось B</text>
+<text x="618" y="520" font-size="24" fill="#132d46" font-weight="700" text-anchor="start">03    Дуга R5 со стороны +X</text>
+<text x="618" y="552" font-size="19" fill="#425c70" font-weight="400" text-anchor="start">Поворот вокруг +X на 6,75°   ·   Увеличенный фрагмент</text>
+<path d="M823.13204,646.7432 L1002,646.7432" stroke="#93adbc" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M1002,646.7432 L1002,718" stroke="#93adbc" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="912.56602" y="632.7432" font-size="19" fill="#425c70" font-weight="400" text-anchor="middle">ΔY = −1,6261</text>
+<text x="1017" y="686" font-size="19" fill="#425c70" font-weight="400" text-anchor="start">ΔZ = +0,6478</text>
+<path d="M1002,718 A1635.26756 1635.26756 0 0 0 823.13204,646.7432" fill="none" stroke="#006966" stroke-width="4"/>
+<polygon points="901.53872,674.92562 919.01591,690.49957 924.93735,675.63564" fill="#006966" stroke="#006966" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1002" cy="718" r="8" fill="#0059a4" stroke="#fff" stroke-width="2.5"/>
+<circle cx="823.13204" cy="646.7432" r="8" fill="#006966" stroke="#fff" stroke-width="2.5"/>
+<text x="1002" y="753" font-size="22" fill="#0059a4" font-weight="700" text-anchor="middle">45,25°</text>
+<text x="807.13204" y="652.7432" font-size="22" fill="#006966" font-weight="700" text-anchor="end">52°</text>
+<path d="M667,743 L732,743" stroke="#132d46" stroke-width="2.4"/>
+<polygon points="732,743 722.04773,738.31467 722.04773,747.68533" fill="#132d46" stroke="#132d46" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M667,743 L667,678" stroke="#132d46" stroke-width="2.4"/>
+<polygon points="667,678 662.31467,687.95227 671.68533,687.95227" fill="#132d46" stroke="#132d46" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="705" y="771" font-size="18" fill="#132d46" font-weight="700" text-anchor="start">+Y</text>
+<text x="627" y="687" font-size="18" fill="#132d46" font-weight="700" text-anchor="start">+Z</text>
+<text x="903" y="828" font-size="23" fill="#006966" font-weight="700" text-anchor="middle">Хорда R5    1,750355 мм</text>
+<rect y="866" width="1240" height="54" fill="#edf3f7"/>
+<text x="38" y="900" font-size="20" fill="#425c70" font-weight="400" text-anchor="start">При повороте B точки F0, F1 и F3 неподвижны в X1. Показаны расчётные положения модели.</text>
+</g>
+</svg>

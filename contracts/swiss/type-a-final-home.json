@@ -1,0 +1,21 @@
+{
+  "template": "Type A (X2 - Y)",
+  "units": "mm",
+  "frame": "MachineCore world at Home",
+  "initialDeg": 45.25,
+  "designDeg": 12.5,
+  "centerInX1Mm": [12.5, -25.25, 37.75],
+  "sampleInOsd": [1, 2, 3],
+  "images": {
+    "Base": {"point": [-5.25, 14.5, 31.125], "sha256": "9891084b3f7a4fd015ac084c6a324970bab6869dcdb8d2e830628d6e8867fc31"},
+    "Y1": {"point": [6.375, 51.25, -16.5], "sha256": "41b99d7bac786e426c5d53283144083b88f90a75e9259c62ecea674f9c2dd8e2"},
+    "X1": {"point": [37.5, 0.75, 85.75], "sha256": "b99e0e05d3391e70b45264b753fa60a18a34aa1e3d66457e33fde86574212e7d"},
+    "B": {"point": [34.75, -17.902710213361, 88.252646789957], "sha256": "ee8ca0cf081c84303a3f5522ec9e4db85eb90423be7eaed3a0feef9834be5baa"},
+    "Y2": {"point": [-23.75, -11.625, 47.25], "sha256": "954d952dcbb829a16409773a57e3a99b06c1ab76face4993d6feecc4cceb574a"},
+    "X2": {"point": [40.5, -14.25, 9.75], "sha256": "95499eda28dda443a30083cce3142bf948514b2c6c251f1d6e863fd723e4430f"},
+    "Z1": {"point": [30.125, -44.75, 15.5], "sha256": "683c9635b8fbf3be32b90490952901e336a226e7a894027c98ad4cda9417ac3f"},
+    "Z2": {"point": [-57.625, 22.5, -14.25], "sha256": "1031b298fe446c333d390e54df70e20917d9ae13784bd5c0323ad525be8ccb13"},
+    "C1": {"point": [13.25, -8.5, 40.75], "sha256": "ccfdcab2839932d53b3c0e4e1212e6bdaa26aeb4c98a69c091c2fb729d188996"},
+    "C2": {"point": [-22.5, 6.25, 51.5], "sha256": "454bc477a388ad881782af3e96d90c0c040899876a78b51b3e1bf9610e9ae067"}
+  }
+}

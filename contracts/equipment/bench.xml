@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SCCollection ID="">
+  <SCType ID="BenchBase" Type="TMachineNode">
+    <SCType ID="TransformData" Type="ComplexType">
+      <SCType ID="X" Type="Double" DefaultValue="0" />
+      <SCType ID="Y" Type="Double" DefaultValue="0" />
+      <SCType ID="Z" Type="Double" DefaultValue="0" />
+      <SCType ID="Rx" Type="Double" DefaultValue="0" />
+      <SCType ID="Ry" Type="Double" DefaultValue="0" />
+      <SCType ID="Rz" Type="Double" DefaultValue="0" />
+    </SCType>
+    <Matrix>
+      <SCType ID="T0" Type="TComplexTransformation3d">
+        <Translation>
+          <X DefaultValue="[TransformData.X]" />
+          <Y DefaultValue="[TransformData.Y]" />
+          <Z DefaultValue="[TransformData.Z]" />
+        </Translation>
+        <Rotation>
+          <Convention DefaultValue="EulerXYZ" />
+          <R1 DefaultValue="[TransformData.Rx]" />
+          <R2 DefaultValue="[TransformData.Ry]" />
+          <R3 DefaultValue="[TransformData.Rz]" />
+        </Rotation>
+      </SCType>
+    </Matrix>
+  </SCType>
+  <SCType ID="StationChoice" Type="TCaseNode">
+    <ActiveNode DefaultValue="Module" />
+    <SCType ID="Empty" Type="TMachineNode" />
+    <SCType ID="Module" Type="BenchBase">
+      <TransformData>
+        <X DefaultValue="4" />
+        <Y DefaultValue="-6" />
+        <Z DefaultValue="9" />
+        <Rx DefaultValue="0" />
+        <Ry DefaultValue="0" />
+        <Rz DefaultValue="0" />
+      </TransformData>
+      <SCType ID="Tilt" Type="TMachineAxis">
+        <AxisType DefaultValue="Rotary" />
+        <Scale DefaultValue="-1" />
+        <Matrix>
+          <SCType ID="T1" Type="TRotateY" DefaultValue="-90" />
+        </Matrix>
+        <SCType ID="Face" Type="TMachineNode">
+          <Matrix>
+            <SCType ID="T1" Type="TRotateY" DefaultValue="-270" />
+          </Matrix>
+          <SCType ID="PartB" Type="TWorkpieceHolderNode" Caption="Part" />
+        </SCType>
+      </SCType>
+    </SCType>
+  </SCType>
+  <SCType ID="Bench" Type="AbstractMachine">
+    <Schema>
+      <SCType ID="SlideY" Type="TToolAxisY">
+        <SCType ID="SlideX" Type="TToolAxisX">
+          <SCType ID="Seat" Type="TMachineNode">
+            <Matrix>
+              <SCType ID="T1" Type="TTranslateX" DefaultValue="12" />
+              <SCType ID="T2" Type="TTranslateY" DefaultValue="-5" />
+            </Matrix>
+            <SCType ID="Choice" Type="StationChoice" />
+          </SCType>
+          <SCType ID="Table" Type="TMachineNode">
+            <Matrix>
+              <SCType ID="T1" Type="TTranslateZ" DefaultValue="23" />
+            </Matrix>
+            <SCType ID="PartA" Type="TWorkpieceHolderNode" Caption="Part" />
+          </SCType>
+        </SCType>
+      </SCType>
+    </Schema>
+  </SCType>
+</SCCollection>

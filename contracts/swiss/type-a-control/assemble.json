@@ -1,0 +1,298 @@
+{
+  "path": "{{ROOT}}/head/assembly.mm.json",
+  "manifestSha256": "216f5b201474d4660f3b2452bf9c72493904994241c062a8a0ca1cb3bac228d5",
+  "setup": {
+    "initialDeg": 45.25,
+    "designDeg": 0,
+    "centerInX1Mm": [
+      12.5,
+      -25.25,
+      37.75
+    ],
+    "thicknessMm": 10
+  },
+  "assemblyToX1": {
+    "frame": "X1",
+    "units": "mm",
+    "matrixRowMajor": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "bindings": [
+    {
+      "nodeId": "/Items/3",
+      "branch": "fixed"
+    },
+    {
+      "nodeId": "/Items/2",
+      "branch": "rotating"
+    },
+    {
+      "nodeId": "/Items/1",
+      "branch": "fixed"
+    },
+    {
+      "nodeId": "/Items/0",
+      "branch": "rotating"
+    }
+  ],
+  "groupByBranch": true,
+  "rebaseTranslations": true,
+  "expectedAxes": [
+    {
+      "role": "Y1",
+      "parentRole": "Base",
+      "axis": "Y1",
+      "connection": "Linear",
+      "directionInBaseAtHome": [
+        0,
+        1,
+        0
+      ],
+      "units": "mm",
+      "min": 0,
+      "max": 1000,
+      "limitsEnabled": true,
+      "control": "Continues",
+      "home": 0,
+      "design": 0,
+      "scale": 1,
+      "inverted": false
+    },
+    {
+      "role": "X1",
+      "parentRole": "Y1",
+      "axis": "X1",
+      "connection": "Linear",
+      "directionInBaseAtHome": [
+        1,
+        0,
+        0
+      ],
+      "units": "mm",
+      "min": 0,
+      "max": 1000,
+      "limitsEnabled": true,
+      "control": "Continues",
+      "home": 0,
+      "design": 0,
+      "scale": 1,
+      "inverted": false
+    },
+    {
+      "role": "B",
+      "parentRole": "X1",
+      "axis": "B",
+      "connection": "Rotary",
+      "directionInBaseAtHome": [
+        1,
+        0,
+        0
+      ],
+      "units": "deg",
+      "min": 0,
+      "max": 90,
+      "limitsEnabled": true,
+      "control": "Manual",
+      "home": 45.25,
+      "design": 0,
+      "scale": 1,
+      "inverted": false
+    },
+    {
+      "role": "Z1",
+      "parentRole": "Base",
+      "axis": "Z1",
+      "connection": "Linear",
+      "directionInBaseAtHome": [
+        0,
+        0,
+        -1
+      ],
+      "units": "mm",
+      "min": 0,
+      "max": 1000,
+      "limitsEnabled": true,
+      "control": "Continues",
+      "home": 0,
+      "design": 0,
+      "scale": 1,
+      "inverted": false
+    },
+    {
+      "role": "C1",
+      "parentRole": "Z1",
+      "axis": "C1",
+      "connection": "Rotary",
+      "directionInBaseAtHome": [
+        0,
+        0,
+        1
+      ],
+      "units": "deg",
+      "min": -180,
+      "max": 180,
+      "limitsEnabled": true,
+      "control": "Continues",
+      "home": 0,
+      "design": 0,
+      "scale": 1,
+      "inverted": false
+    },
+    {
+      "role": "X2",
+      "parentRole": "Base",
+      "axis": "X2",
+      "connection": "Linear",
+      "directionInBaseAtHome": [
+        0,
+        1,
+        0
+      ],
+      "units": "mm",
+      "min": 0,
+      "max": 1000,
+      "limitsEnabled": true,
+      "control": "Continues",
+      "home": 0,
+      "design": 0,
+      "scale": 1,
+      "inverted": false
+    },
+    {
+      "role": "Z2",
+      "parentRole": "X2",
+      "axis": "Z2",
+      "connection": "Linear",
+      "directionInBaseAtHome": [
+        0,
+        0,
+        -1
+      ],
+      "units": "mm",
+      "min": 0,
+      "max": 1000,
+      "limitsEnabled": true,
+      "control": "Continues",
+      "home": 0,
+      "design": 0,
+      "scale": 1,
+      "inverted": false
+    },
+    {
+      "role": "C2",
+      "parentRole": "Z2",
+      "axis": "C2",
+      "connection": "Rotary",
+      "directionInBaseAtHome": [
+        0,
+        0,
+        -1
+      ],
+      "units": "deg",
+      "min": -180,
+      "max": 180,
+      "limitsEnabled": true,
+      "control": "Continues",
+      "home": 0,
+      "design": 0,
+      "scale": 1,
+      "inverted": true
+    },
+    {
+      "role": "Y2",
+      "parentRole": "Base",
+      "axis": "Y2",
+      "connection": "Linear",
+      "directionInBaseAtHome": [
+        1,
+        0,
+        0
+      ],
+      "units": "mm",
+      "min": 0,
+      "max": 1000,
+      "limitsEnabled": true,
+      "control": "Continues",
+      "home": 0,
+      "design": 0,
+      "scale": 1,
+      "inverted": false
+    }
+  ],
+  "spindleImages": [
+    {
+      "axis": "C1",
+      "path": "{{ROOT}}/models/C1.osd",
+      "sourceSha256": "ccfdcab2839932d53b3c0e4e1212e6bdaa26aeb4c98a69c091c2fb729d188996",
+      "units": "mm",
+      "frame": "axis-local"
+    },
+    {
+      "axis": "C2",
+      "path": "{{ROOT}}/models/C2.osd",
+      "sourceSha256": "454bc477a388ad881782af3e96d90c0c040899876a78b51b3e1bf9610e9ae067",
+      "units": "mm",
+      "frame": "axis-local"
+    }
+  ],
+  "nodeImages": [
+    {
+      "role": "Base",
+      "path": "{{ROOT}}/models/Base.osd",
+      "sourceSha256": "9891084b3f7a4fd015ac084c6a324970bab6869dcdb8d2e830628d6e8867fc31",
+      "units": "mm",
+      "frame": "node-local"
+    },
+    {
+      "role": "X2",
+      "path": "{{ROOT}}/models/X2.osd",
+      "sourceSha256": "95499eda28dda443a30083cce3142bf948514b2c6c251f1d6e863fd723e4430f",
+      "units": "mm",
+      "frame": "node-local"
+    },
+    {
+      "role": "Y1",
+      "path": "{{ROOT}}/models/Y1.osd",
+      "sourceSha256": "41b99d7bac786e426c5d53283144083b88f90a75e9259c62ecea674f9c2dd8e2",
+      "units": "mm",
+      "frame": "node-local"
+    },
+    {
+      "role": "Y2",
+      "path": "{{ROOT}}/models/Y2.osd",
+      "sourceSha256": "954d952dcbb829a16409773a57e3a99b06c1ab76face4993d6feecc4cceb574a",
+      "units": "mm",
+      "frame": "node-local"
+    },
+    {
+      "role": "Z1",
+      "path": "{{ROOT}}/models/Z1.osd",
+      "sourceSha256": "683c9635b8fbf3be32b90490952901e336a226e7a894027c98ad4cda9417ac3f",
+      "units": "mm",
+      "frame": "node-local"
+    },
+    {
+      "role": "Z2",
+      "path": "{{ROOT}}/models/Z2.osd",
+      "sourceSha256": "1031b298fe446c333d390e54df70e20917d9ae13784bd5c0323ad525be8ccb13",
+      "units": "mm",
+      "frame": "node-local"
+    }
+  ]
+}

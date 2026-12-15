@@ -1,0 +1,3 @@
+# Manifest and models are pinned by the SHA-256 of their exact bytes.
+*.mm.json -text
+*.osd binary

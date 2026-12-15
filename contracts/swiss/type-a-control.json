@@ -1,0 +1,346 @@
+{
+  "template": "Type A (X2 - Y)",
+  "setup": {
+    "initialDeg": 45.25,
+    "designDeg": 0,
+    "centerInX1Mm": [
+      12.5,
+      -25.25,
+      37.75
+    ],
+    "thicknessMm": 10
+  },
+  "manifestSha256": "216f5b201474d4660f3b2452bf9c72493904994241c062a8a0ca1cb3bac228d5",
+  "images": [
+    {
+      "path": "Images/AxisB.osd",
+      "size": 2369,
+      "sha256": "7b516f29bd4e6cba13883e943aeed7e8f8f890feae3efc4c999ef74686e6d5b3"
+    },
+    {
+      "path": "Images/AxisC1.osd",
+      "size": 701,
+      "sha256": "ccfdcab2839932d53b3c0e4e1212e6bdaa26aeb4c98a69c091c2fb729d188996"
+    },
+    {
+      "path": "Images/AxisC2.osd",
+      "size": 701,
+      "sha256": "454bc477a388ad881782af3e96d90c0c040899876a78b51b3e1bf9610e9ae067"
+    },
+    {
+      "path": "Images/AxisX1.osd",
+      "size": 2369,
+      "sha256": "b98677444dee4eb5b173ec89febbfdd0afaef01cc591d2b099e30bf7ead2a075"
+    },
+    {
+      "path": "Images/AxisX2.osd",
+      "size": 701,
+      "sha256": "95499eda28dda443a30083cce3142bf948514b2c6c251f1d6e863fd723e4430f"
+    },
+    {
+      "path": "Images/AxisY1.osd",
+      "size": 701,
+      "sha256": "41b99d7bac786e426c5d53283144083b88f90a75e9259c62ecea674f9c2dd8e2"
+    },
+    {
+      "path": "Images/AxisY2.osd",
+      "size": 701,
+      "sha256": "954d952dcbb829a16409773a57e3a99b06c1ab76face4993d6feecc4cceb574a"
+    },
+    {
+      "path": "Images/AxisZ1.osd",
+      "size": 701,
+      "sha256": "683c9635b8fbf3be32b90490952901e336a226e7a894027c98ad4cda9417ac3f"
+    },
+    {
+      "path": "Images/AxisZ2.osd",
+      "size": 701,
+      "sha256": "1031b298fe446c333d390e54df70e20917d9ae13784bd5c0323ad525be8ccb13"
+    },
+    {
+      "path": "Images/Base.osd",
+      "size": 701,
+      "sha256": "9891084b3f7a4fd015ac084c6a324970bab6869dcdb8d2e830628d6e8867fc31"
+    }
+  ],
+  "axisComparison": {
+    "matches": true,
+    "actualCount": 9,
+    "expectedCount": 9,
+    "missingFromSpec": [],
+    "missingFromSkeleton": [],
+    "differences": []
+  },
+  "imageComparison": {
+    "matches": true,
+    "expectedCount": 10,
+    "matchedCount": 10,
+    "differences": []
+  },
+  "bodies": [
+    {
+      "id": "AxisB",
+      "status": "ch_required",
+      "linkCount": 1
+    },
+    {
+      "id": "AxisX1",
+      "status": "ch_required",
+      "linkCount": 1
+    },
+    {
+      "id": "AxisC1",
+      "status": "ch_required",
+      "linkCount": 1
+    },
+    {
+      "id": "AxisC2",
+      "status": "ch_required",
+      "linkCount": 1
+    },
+    {
+      "id": "Schema",
+      "status": "ch_required",
+      "linkCount": 1
+    },
+    {
+      "id": "AxisX2",
+      "status": "ch_required",
+      "linkCount": 1
+    },
+    {
+      "id": "AxisY1",
+      "status": "ch_required",
+      "linkCount": 1
+    },
+    {
+      "id": "AxisY2",
+      "status": "ch_required",
+      "linkCount": 1
+    },
+    {
+      "id": "AxisZ1",
+      "status": "ch_required",
+      "linkCount": 1
+    },
+    {
+      "id": "AxisZ2",
+      "status": "ch_required",
+      "linkCount": 1
+    }
+  ],
+  "uniqueBytes": 10346,
+  "poses": [
+    {
+      "angleDeg": 0,
+      "fixedBoundsMm": [
+        [
+          -17.5,
+          -30.25,
+          52.75
+        ],
+        [
+          22.5,
+          -20.25,
+          62.75
+        ]
+      ],
+      "rotatingBoundsMm": [
+        [
+          12.5,
+          -11.25,
+          32.75
+        ],
+        [
+          62.5,
+          -1.25,
+          42.75
+        ]
+      ],
+      "surfaceSeparation": {
+        "status": "separated",
+        "gapMm": 10,
+        "normalInX1": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "signedAxisGapsMm": [
+        -10.0,
+        9.0,
+        10.0
+      ],
+      "firstPairDistanceMm": 13.45362404707371,
+      "holderOriginsInX1Mm": {
+        "lathe7": [
+          3,
+          -1,
+          -2
+        ],
+        "axial11": [
+          10.5,
+          -26.25,
+          34.75
+        ]
+      }
+    },
+    {
+      "angleDeg": 45.25,
+      "fixedBoundsMm": [
+        [
+          -17.5,
+          -30.25,
+          52.75
+        ],
+        [
+          22.5,
+          -20.25,
+          62.75
+        ]
+      ],
+      "rotatingBoundsMm": [
+        [
+          12.5,
+          -18.94472073573287,
+          44.17252163644615
+        ],
+        [
+          62.5,
+          -4.802719734940333,
+          58.314522637238696
+        ]
+      ],
+      "surfaceSeparation": {
+        "status": "separated",
+        "gapMm": 2.009293988723094,
+        "normalInX1": [
+          0,
+          0.7101853756232853,
+          -0.7040147244559684
+        ]
+      },
+      "holderOriginsInX1Mm": {
+        "lathe7": [
+          3,
+          -1,
+          -2
+        ],
+        "axial11": [
+          10.5,
+          -23.823458597586114,
+          34.92777045100881
+        ]
+      }
+    },
+    {
+      "angleDeg": 52,
+      "fixedBoundsMm": [
+        [
+          -17.5,
+          -30.25,
+          52.75
+        ],
+        [
+          22.5,
+          -20.25,
+          62.75
+        ]
+      ],
+      "rotatingBoundsMm": [
+        [
+          12.5,
+          -20.570793113474394,
+          45.70384317386582
+        ],
+        [
+          62.5,
+          -6.53407082415059,
+          59.74056546318962
+        ]
+      ],
+      "surfaceSeparation": {
+        "status": "separated",
+        "gapMm": 0.29486836185126464,
+        "normalInX1": [
+          0,
+          0.7880107536067219,
+          -0.6156614753256583
+        ]
+      },
+      "holderOriginsInX1Mm": {
+        "lathe7": [
+          3,
+          -1,
+          -2
+        ],
+        "axial11": [
+          10.5,
+          -23.501629214505492,
+          35.1150048204163
+        ]
+      }
+    },
+    {
+      "angleDeg": 90,
+      "fixedBoundsMm": [
+        [
+          -17.5,
+          -30.25,
+          52.75
+        ],
+        [
+          22.5,
+          -20.25,
+          62.75
+        ]
+      ],
+      "rotatingBoundsMm": [
+        [
+          12.5,
+          -30.25,
+          51.75
+        ],
+        [
+          62.5,
+          -20.25,
+          61.75
+        ]
+      ],
+      "surfaceSeparation": {
+        "status": "inconclusive",
+        "gapMm": null,
+        "normalInX1": null
+      },
+      "signedAxisGapsMm": [
+        -10.0,
+        -10.0,
+        -9.0
+      ],
+      "firstPairIntersectionMm": [
+        10.0,
+        10.0,
+        9.0
+      ],
+      "holderOriginsInX1Mm": {
+        "lathe7": [
+          3,
+          -1,
+          -2
+        ],
+        "axial11": [
+          10.5,
+          -22.25,
+          36.75
+        ]
+      }
+    }
+  ],
+  "complete": false,
+  "temporary": true,
+  "machineCoreVerified": false,
+  "camVerified": false,
+  "motionChecked": false,
+  "chChecked": false,
+  "editorVerified": false
+}

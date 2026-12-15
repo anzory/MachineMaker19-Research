@@ -1,0 +1,38 @@
+{
+  "setup": {
+    "initialDeg": 52,
+    "designDeg": 0,
+    "centerInX1Mm": [12.5, -25.25, 37.75],
+    "thicknessMm": 10,
+    "holderPositionsMm": {
+      "lathe7": [30.25, -52.75, -17.5],
+      "axial11": [-14, -40, 5]
+    }
+  },
+  "basePose": {
+    "frame": "Base",
+    "units": "mm",
+    "x1ToBaseAtHome": [
+      0, -1, 0, 100,
+      1, 0, 0, -30,
+      0, 0, 1, 20,
+      0, 0, 0, 1
+    ],
+    "x1Mm": 25.5,
+    "y1Mm": 32,
+    "expectedAxes": [
+      {
+        "role": "Y1", "parentRole": "Base", "axis": "Y1", "connection": "Linear",
+        "directionInBaseAtHome": [0, 1, 0], "units": "mm", "min": 0, "max": 1000,
+        "limitsEnabled": true, "control": "Continues", "home": 0, "design": 0,
+        "scale": 1, "inverted": false
+      },
+      {
+        "role": "X1", "parentRole": "Y1", "axis": "X1", "connection": "Linear",
+        "directionInBaseAtHome": [1, 0, 0], "units": "mm", "min": 0, "max": 1000,
+        "limitsEnabled": true, "control": "Continues", "home": 0, "design": 0,
+        "scale": 1, "inverted": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {"role": "Y1", "parentRole": "Base", "axis": "Y1", "connection": "Linear", "directionInBaseAtHome": [0,1,0], "units": "mm", "min": 0, "max": 1000, "limitsEnabled": true, "control": "Continues"},
+  {"role": "X1", "parentRole": "Y1", "axis": "X1", "connection": "Linear", "directionInBaseAtHome": [1,0,0], "units": "mm", "min": 0, "max": 1000, "limitsEnabled": true, "control": "Continues"},
+  {"role": "B", "parentRole": "X1", "axis": "B", "connection": "Rotary", "directionInBaseAtHome": [1,0,0], "units": "deg", "min": 0, "max": 90, "limitsEnabled": true, "control": "Manual"},
+  {"role": "Z1", "parentRole": "Base", "axis": "Z1", "connection": "Linear", "directionInBaseAtHome": [0,0,-1], "units": "mm", "min": 0, "max": 1000, "limitsEnabled": true, "control": "Continues"},
+  {"role": "C1", "parentRole": "Z1", "axis": "C1", "connection": "Rotary", "directionInBaseAtHome": [0,0,1], "units": "deg", "min": -180, "max": 180, "limitsEnabled": true, "control": "Continues"},
+  {"role": "X2", "parentRole": "Base", "axis": "X2", "connection": "Linear", "directionInBaseAtHome": [0,1,0], "units": "mm", "min": 0, "max": 1000, "limitsEnabled": true, "control": "Continues"},
+  {"role": "Z2", "parentRole": "X2", "axis": "Z2", "connection": "Linear", "directionInBaseAtHome": [0,0,-1], "units": "mm", "min": 0, "max": 1000, "limitsEnabled": true, "control": "Continues"},
+  {"role": "C2", "parentRole": "Z2", "axis": "C2", "connection": "Rotary", "directionInBaseAtHome": [0,0,-1], "units": "deg", "min": -180, "max": 180, "limitsEnabled": true, "control": "Continues"}
+]

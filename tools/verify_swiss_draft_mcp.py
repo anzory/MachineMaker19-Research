@@ -34,6 +34,26 @@ from verify_swiss_step_mcp import ASSEMBLY_TO_X1, verify_preview
 TOOL = "create_swiss_step_draft"
 PROFILE = "SWISS_DRAFT_PROFILE"
 PARENTS = {"fixed": "AxisX1", "rotating": "AxisB"}
+HOLDER_READBACK = {
+    "socketNodeCount": 0,
+    "toolBlockCount": 6,
+    "x1Turn": {
+        "number": 7,
+        "axis": "X1",
+        "block": "X1TurnBlockNode",
+        "nodeType": "ToolHolderNode",
+        "connection": "Fixed",
+        "enabled": True,
+    },
+    "bTools1": {
+        "number": 11,
+        "axis": "B",
+        "block": "BTools1BlockNode",
+        "nodeType": "ToolHolderNode",
+        "connection": "Fixed",
+        "enabled": True,
+    },
+}
 CASES = SAVED_CASES + (
     (30, 0), (0, 90), (90, 45), (12.5, 73.75), (0, 30), (45.25, 12.5),
     (0.001953125, 0), (89.984375, 0.0625), (89.9375, 0.0625), (0, 0.001953125),
@@ -90,9 +110,9 @@ def check_rejections(send, root, request, receipt, source_model):
     unchanged(root, before)
 
 
-def check_xml(xml, setup_value, editor_version, guid, seen):
+def check_xml(xml, setup_value, editor_version, guid, seen, *, spindles=False, node_roles=()):
     effective, center = check_schema(xml, setup_value["initialDeg"], setup_value["designDeg"],
-                                     seen, setup_value["centerInX1Mm"])
+                                     seen, setup_value["centerInX1Mm"], spindles=spindles, node_roles=node_roles)
     machine, = ET.parse(xml).findall("./SCType[@Type='SwissLathe2ChannelTemplate']")
     if UUID(machine.find("GUID").attrib["DefaultValue"]) != UUID(guid):
         raise ValueError(f"{xml}: XML GUID differs from the receipt")
@@ -188,7 +208,7 @@ def check_draft(send, root, scratch, request, geometry, models, parents, rotatin
                  sourceSha256=geometry["sourceSha256"], manifestSha256=request["manifestSha256"],
                  directory=str(directory), temporary=True, id=xml.stem, guid=guid,
                  xmlPath=str(xml), editorVersion=editor_version, editorVersionStatus="written",
-                 restoredBlockEnabled=dict(x1Turn=False, bTools1=False),
+                 restoredBlockEnabled=dict(x1Turn=False, bTools1=False), holderReadback=HOLDER_READBACK,
                  editorVerified=False, camVerified=False, motionChecked=False, chChecked=False), result)
     value = request["setup"]
     effective, center = check_xml(xml, value, editor_version, guid, seen)

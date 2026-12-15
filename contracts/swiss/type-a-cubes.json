@@ -1,0 +1,14 @@
+{
+  "template": "Type A (X2 - Y)",
+  "units": "mm",
+  "frame": "X1",
+  "edgeMm": 10,
+  "setup": {"initialDeg": 0, "designDeg": 0, "centerInX1Mm": [12.5, -25.25, 37.75], "thicknessMm": 10},
+  "fixedToX1": [1,0,0,12.5, 0,1,0,-30.25, 0,0,1,52.75, 0,0,0,1],
+  "rotatingToB": [0,0,-1,5, 0,1,0,14, 1,0,0,0, 0,0,0,1],
+  "rotatingToX1AtZero": [1,0,0,12.5, 0,1,0,-11.25, 0,0,1,32.75, 0,0,0,1],
+  "poses": [
+    {"angleDeg": 0, "signedAxisGapsMm": [-10,9,10]},
+    {"angleDeg": 90, "signedAxisGapsMm": [-10,-10,-9]}
+  ]
+}

@@ -13,3 +13,4 @@ manifest-pin/*.mm.json text eol=lf
 pair.step text eol=lf
 pair-shifted.step text eol=lf
 pair-distinct.step text eol=lf
+prism-pair.step text eol=lf

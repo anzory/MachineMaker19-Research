@@ -1,0 +1,56 @@
+{
+  "path": "{{ROOT}}/head/assembly.mm.json",
+  "manifestSha256": "216f5b201474d4660f3b2452bf9c72493904994241c062a8a0ca1cb3bac228d5",
+  "setup": {
+    "initialDeg": 45.25,
+    "designDeg": 0,
+    "centerInX1Mm": [
+      12.5,
+      -25.25,
+      37.75
+    ],
+    "thicknessMm": 10
+  },
+  "assemblyToX1": {
+    "frame": "X1",
+    "units": "mm",
+    "matrixRowMajor": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "bindings": [
+    {
+      "nodeId": "/Items/3",
+      "branch": "fixed"
+    },
+    {
+      "nodeId": "/Items/2",
+      "branch": "rotating"
+    },
+    {
+      "nodeId": "/Items/1",
+      "branch": "fixed"
+    },
+    {
+      "nodeId": "/Items/0",
+      "branch": "rotating"
+    }
+  ],
+  "groupByBranch": true,
+  "rebaseTranslations": true
+}

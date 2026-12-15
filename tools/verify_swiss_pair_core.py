@@ -19,9 +19,24 @@ from verify_swiss_placements_mcp import check_point, transform_point
 
 PROBE = Path(__file__).resolve().with_name("Probe-GenericLayouts.ps1")
 PARENTS = {"AxisX1": "Schema/AxisY1/AxisX1", "AxisB": "Schema/AxisY1/AxisX1/AxisB"}
+NODE_IMAGE_PATHS = {
+    "Base": ("Schema", "Schema"),
+    "X2": ("AxisX2", "Schema/AxisX2"),
+    "Y1": ("AxisY1", "Schema/AxisY1"),
+    "Y2": ("AxisY2", "Schema/AxisY2"),
+    "Z1": ("AxisZ1", "Schema/AxisZ1"),
+    "Z2": ("AxisZ2", "Schema/AxisX2/AxisZ2"),
+}
 
 
-def run_core(version, root, *, angle_precision=False, dimension_precision=False, fixed_probe=False):
+def run_core(version, root, *, angle_precision=False, dimension_precision=False, fixed_probe=False,
+             facet_dimensions=None, image_stages=False, holder_stages=False, holder_profile=None):
+    if facet_dimensions is not None and (angle_precision or dimension_precision or fixed_probe
+                                         or facet_dimensions not in range(4)):
+        raise ValueError("Select one Swiss facet dimension profile for a separate run")
+    if holder_profile is not None and (type(holder_profile) is not int or holder_profile not in range(3)
+                                       or not holder_stages or facet_dimensions is None):
+        raise ValueError("Select a Swiss holder profile (0, 1 or 2) with holder stages and facet dimensions")
     install = Path(os.environ["ProgramData"]) / f"Sprut Technology/SprutCAM/Version {version}/MachineMaker"
     # The host provides this path to the template reader, without starting sc.exe.
     cam = Path(os.environ["ProgramFiles"]) / f"Sprut Technology/SprutCAM {version}/Bin64/sc.exe"
@@ -32,11 +47,15 @@ def run_core(version, root, *, angle_precision=False, dimension_precision=False,
                     "-MachineMaker", install, "-CamExe", cam, "-SwissPairFolder", root,
                     *(["-SwissAnglePrecision"] if angle_precision else []),
                     *(["-SwissFixedProbe"] if fixed_probe else []),
+                    *(["-SwissImageStages"] if image_stages else []),
+                    *(["-SwissHolderStages"] if holder_stages else []),
+                    *(["-SwissHolderProfile", str(holder_profile)] if holder_profile is not None else []),
+                    *(["-SwissFacetDimensions", str(facet_dimensions)] if facet_dimensions is not None else []),
                     *(["-SwissDimensionPrecision"] if dimension_precision else [])],
                    env=env, cwd=root, creationflags=subprocess.CREATE_NO_WINDOW, check=True, timeout=90)
 
 
-def check_schema(path, angle, design, seen, center=CENTER):
+def check_schema(path, angle, design, seen, center=CENTER, *, spindles=False, node_roles=()):
     effective, saved_center = fixture_setup(path, angle, design, center)
     machine, = ET.parse(path).findall("./SCType[@Type='SwissLathe2ChannelTemplate']")
     guid = UUID(machine.find("GUID").attrib["DefaultValue"])
@@ -49,13 +68,19 @@ def check_schema(path, angle, design, seen, center=CENTER):
     dimensions = machine.find("MachineDimensions/BAxis")
     if dimensions.find("Enabled").get("DefaultValue") != "True":
         raise ValueError(f"{path}: expected enabled BAxis dimensions")
-    if len(machine.findall(".//ImageFile")) != 2:
-        raise ValueError(f"{path}: expected exactly two direct images")
-    for parent, xpath in PARENTS.items():
+    parents = dict(PARENTS)
+    if spindles:
+        parents.update(AxisC1="Schema/AxisZ1/AxisC1", AxisC2="Schema/AxisX2/AxisZ2/AxisC2")
+    for role in node_roles:
+        parent, xpath = NODE_IMAGE_PATHS[role]
+        parents["Base" if role == "Base" else parent] = xpath
+    if len(machine.findall(".//ImageFile")) != len(parents):
+        raise ValueError(f"{path}: expected exactly {len(parents)} direct images")
+    for parent, xpath in parents.items():
         link, = machine.findall(f"{xpath}/ImageFile")
         if link.get("DefaultValue") != f"Images\\{parent}.osd":
             raise ValueError(f"{path}: wrong image on {parent}")
-    expected = {path, path.parent / "Images"} | {path.parent / "Images" / f"{p}.osd" for p in PARENTS}
+    expected = {path, path.parent / "Images"} | {path.parent / "Images" / f"{p}.osd" for p in parents}
     if set(path.parent.rglob("*")) != expected:
         raise ValueError(f"{path}: unexpected file set")
     return effective, saved_center

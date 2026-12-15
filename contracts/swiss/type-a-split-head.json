@@ -1,0 +1,23 @@
+{
+  "path": "{{HEAD}}/assembly.mm.json",
+  "manifestSha256": "ce821b43ce21520680463baff09890a0e4b134e2527adaad702fa48ce6f80237",
+  "setup": {
+    "initialDeg": 45.25,
+    "designDeg": 0,
+    "centerInX1Mm": [12.5, -25.25, 37.75],
+    "thicknessMm": 10,
+    "holderPositionsMm": {
+      "lathe7": [9.25, -40.25, 7.25],
+      "axial11": [-32, -5.25, -1.5]
+    }
+  },
+  "assemblyToX1": {
+    "frame": "X1",
+    "units": "mm",
+    "matrixRowMajor": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+  },
+  "bindings": [
+    {"nodeId": "/Items/0", "branch": "fixed"},
+    {"nodeId": "/Items/1", "branch": "rotating"}
+  ]
+}

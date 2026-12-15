@@ -2,11 +2,30 @@
 # Invoked by Probe-GenericLayouts.ps1 -SwissRoundTrip after setting up the host.
 param($Machine, [string] $Folder, [string] $Variant, [string] $Triangle, [switch]$RenameB, [string] $Blocks,
       [switch] $HolderPoses, [double] $Initial, [double] $Design, [switch] $SocketPairs, [double] $Thickness = 10,
-      [string] $PairInputs, [switch] $MeasureAngles, [double[]] $MeasureCenter, [switch] $ProbeFixed)
+      [string] $PairInputs, [switch] $MeasureAngles, [double[]] $MeasureCenter, [switch] $ProbeFixed,
+      [switch] $ImageStages, [switch] $HolderStages, [ValidateRange(0,2)] [int] $HolderProfile,
+      $SpindleBuild, [switch] $AllNodes)
 $ErrorActionPreference = 'Stop'
+$imageRoles = @('X1','B')
+if ($SpindleBuild) {
+    if (!$PairInputs -or !$HolderPoses -or !$SocketPairs -or $Blocks -ne 'Main' -or
+        $ProbeFixed -or $RenameB -or $Variant -cne 'Type A (X2 - Y)') { throw 'Unexpected spindle setup' }
+    $links = @{ X1='AxisY1/AxisX1'; B='AxisY1/AxisX1/AxisB'; C1='AxisZ1/AxisC1'; C2='AxisX2/AxisZ2/AxisC2' }
+    if ($AllNodes) {
+        $links += @{ Base='.'; Y1='AxisY1'; Y2='AxisY2'; X2='AxisX2'; Z1='AxisZ1'; Z2='AxisX2/AxisZ2' }
+    }
+    $imageRoles = @($links.Keys)
+} elseif ($AllNodes) {
+    throw 'AllNodes requires the spindle probe'
+}
 if ($MeasureAngles -and (!$PairInputs -or !$HolderPoses)) { throw 'Expected a Pair angle probe' }
 if ($MeasureCenter -and (!$PairInputs -or !$HolderPoses -or !$SocketPairs -or $MeasureCenter.Length -ne 3)) {
     throw 'Expected three coordinates for the Pair dimension probe'
+}
+$measureHolderPositions = $PSBoundParameters.ContainsKey('HolderProfile')
+if ($measureHolderPositions -and (!$HolderStages -or !$MeasureCenter -or !$PairInputs -or
+    !$HolderPoses -or !$SocketPairs -or $Blocks -ne 'Main' -or $MeasureAngles -or $ProbeFixed)) {
+    throw 'A holder profile requires a separate Pair facet probe with holder stages'
 }
 $save = [Assets.Scripts.Model.Assembly.AssemblySerializationSession]::new()
 $load = [Assets.Scripts.Model.Assembly.AssemblyDeserializationSession]::new()
@@ -64,13 +83,21 @@ if ($HolderPoses) {
     }
 }
 if ($Blocks) {
+    if ($measureHolderPositions) {
+        $holderPositions = switch ($HolderProfile) {
+            0 { @{ 7 = @(4.25,-5.5,6.75); 11 = @(-7.125,8.25,-9.5) } }
+            1 { @{ 7 = @(0.1,-0.2,0.3); 11 = @(0,0,0) } }
+            2 { @{ 7 = @(0.0009765625,-0.0009765625,0.001953125); 11 = @(89.9990234375,0.1,-89.9990234375) } }
+        }
+    }
     function Add-ProbeHolder($block, [int]$number) {
         $block.Enabled = $true
         $holder = [Assets.Scripts.Model.MachineNodeType.ToolHolderNode]::new($Machine)
         $holder.Name = "Test$number"
         $holder.N = $number
         [void]$holder.ConnectToNode($block, 'Fixed')
-        $point = [MachineCore.Mathematics.Vector3D]::new(1,2,3)
+        $x, $y, $z = if ($measureHolderPositions) { $holderPositions[$number] } else { 1,2,3 }
+        $point = [MachineCore.Mathematics.Vector3D]::new($x,$y,$z)
         $holder.Location.SetPosition([ref]$point)
     }
     if ($Blocks -in 'AtLimit','OverLimit') {
@@ -110,8 +137,8 @@ foreach ($node in $Machine.Nodes) {
             if ($node -notin $fixedChildren) { continue }
             $name = "$($node.Name).osd"
         } else {
-            if ($role -notin 'X1','B') { continue }
-            $name = "Axis$role.osd"
+            if ($role -notin $imageRoles) { continue }
+            $name = if ($role -ceq 'Base') { 'Base.osd' } else { "Axis$role.osd" }
         }
         $target = Join-Path $images $name
         [IO.File]::Copy((Join-Path $PairInputs $name),$target,$false)
@@ -124,13 +151,57 @@ foreach ($node in $Machine.Nodes) {
     [IO.File]::Copy($Triangle,$target)
     $node.VisualModel.FileName = $target
 }
+if ($ImageStages) {
+    function Get-SwissImageHashes {
+        $hashes = @{}
+        foreach ($parent in 'AxisX1','AxisB') {
+            $file = Join-Path $images "$parent.osd"
+            $hashes[$parent] = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+        }
+        return $hashes
+    }
+    $stages = [ordered]@{ Before = Get-SwissImageHashes }
+}
+if ($HolderStages) {
+    $holderReader = Join-Path $PSScriptRoot 'Read-SwissHolderState.ps1'
+    $holderStates = [ordered]@{ Before = & $holderReader -Machine $Machine }
+}
 [void]$swissData::SaveSwiss2FBMachine($schema, $presenter)
+if ($SpindleBuild) {
+    $metadata = [Assets.Scripts.Serialization.MachineScheme.MachineSchemeData.MachineMakerData]
+    $metadata::SetMachineMakerData($collection,$SpindleBuild.bundleVersion,$SpindleBuild.isNightBuildVersion)
+}
+if ($HolderStages) { $holderStates.AfterMachine = & $holderReader -Machine $Machine }
+if ($ImageStages) { $stages.AfterMachine = Get-SwissImageHashes }
 if (!$writer::SaveToPath($save.GetResultSCCollection(), $path)) { throw "Save failed for $path" }
+if ($ImageStages) { $stages.AfterPath = Get-SwissImageHashes }
 $doc = [xml][IO.File]::ReadAllText($path)
 if (!$writer::CheckSchemeContentHash($doc)) { throw "Invalid hash in $path" }
+if ($SpindleBuild) {
+    $profile = $doc.SelectSingleNode("/SCCollection/SCType[@Type='SwissLathe2ChannelTemplate' and @ID='$id']")
+    if ($profile.GUID.DefaultValue -cne $guid -or $doc.SelectNodes('//ImageFile').Count -ne $links.Count -or
+        $profile.SelectSingleNode("SCType[@ID='MachineMakerVersion']").DefaultValue -cne $SpindleBuild.bundleVersion) {
+        throw 'Unexpected spindle XML'
+    }
+    $xmlPoses = @{}
+    foreach ($key in $links.Keys) {
+        $element = $profile.SelectSingleNode("Schema/$($links[$key])")
+        $name = if ($key -ceq 'Base') { 'Base.osd' } else { "Axis$key.osd" }
+        if ($null -eq $element -or $element.SelectNodes('ImageFile').Count -ne 1 -or
+            $element.SelectSingleNode('ImageFile').DefaultValue -cne "Images\$name") {
+            throw "Expected a direct ImageFile on $key"
+        }
+        if ($AllNodes) {
+            $transforms = $element.SelectNodes("Matrix | SCType[@ID='Matrix' or @Type='Matrix']")
+            $xmlPoses[$key] = @($transforms | ForEach-Object { $_.OuterXml })
+        }
+    }
+}
 $load.Start()
 $load.SetSCCollectionItems($reader::LoadSCCollectionItemsFromPath($path), $path)
 $mechanisms = $swissData::LoadSwissTypeMachineFromXML($load).GetAwaiter().GetResult()
+if ($HolderStages) { $holderStates.AfterLoad = & $holderReader -Machine $mechanisms[0] }
+if ($ImageStages) { $stages.AfterLoad = Get-SwissImageHashes }
 $restored = $mechanisms[0].GetNodeByNodeType([Assets.Scripts.Model.Mechanisms.SwissTypeMachine+STM_NodeType]::B)
 $joint = $restored.GetIncomingMovableConnection()
 $position = $restored.Location.Value.Position
@@ -164,7 +235,7 @@ foreach ($source in $Machine.Nodes) {
     if ($ProbeFixed -and $source -in $fixedChildren) { continue }
     $target = $mechanisms[0].GetNodeByNodeType($Machine.GetNodeTypeByNode($source))
     $expectedAddress = if ($RenameB -and $source -eq $axis) { 'B' } else { $source.AxisParameters.Address }
-    $assigned = !$ProbeFixed -and (!$PairInputs -or [string]$Machine.GetNodeTypeByNode($source) -in 'X1','B')
+    $assigned = !$ProbeFixed -and (!$PairInputs -or [string]$Machine.GetNodeTypeByNode($source) -in $imageRoles)
     if (!$target -or $expectedAddress -ne $target.AxisParameters.Address -or
         $source.GetParent().AxisParameters.Address -ne $target.GetParent().AxisParameters.Address -or
         ($assigned -and ($target.VisualModel.FileName -ne $source.VisualModel.FileName -or ![IO.File]::Exists($target.VisualModel.FileName))) -or
@@ -179,6 +250,19 @@ foreach ($source in $Machine.Nodes) {
             throw "Direction mismatch for $Variant at $($source.Name) $d vs $dd"
         }
     }
+}
+if ($SpindleBuild) {
+    if ($ext::GetChildByType($load.MachineCollectionItem,'GUID').DefaultValue -cne $guid -or
+        $ext::GetChildByType($load.MachineCollectionItem,'Name').DefaultValue -cne $id) { throw 'Machine identity changed' }
+    $report = [ordered]@{
+        folder = $Folder
+        xmlPath = $path
+        xmlSha256 = (Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant()
+        frames = & "$PSScriptRoot/Read-SwissAssemblyFrames.ps1" -Machine $mechanisms[0]
+        images = & "$PSScriptRoot/Read-SwissSpindleImages.ps1" -Machine $mechanisms[0] -Folder $Folder -AllNodes:$AllNodes
+    }
+    if ($AllNodes) { $report.xmlMatrices = $xmlPoses }
+    return [pscustomobject]$report
 }
 $maxError = 0
 foreach ($angle in 0,45,90) {
@@ -227,9 +311,10 @@ if ($Blocks) {
     $savedPoint = @($params[0].X.DefaultValue,$params[0].Y.DefaultValue,$params[0].Z.DefaultValue) -join ' '
     $readPoint = @($val.X,$val.Y,$val.Z) -join ' '
     if ($params.Count -ne 1 -or $params[0].N.DefaultValue -ne [string]$main[0].N -or
-        $savedPoint -ne $(if ($Blocks -eq 'Sub') {'-1 -2 3'} else {'-2 -1 -3'}) -or
-        $readPoint -ne $(if ($Blocks -eq 'Sub') {'2 1 -3'} else {'1 2 3'}) -or
-        (@($lathe.X,$lathe.Y,$lathe.Z) -join ' ') -ne '1 2 3') {
+        (!$measureHolderPositions -and (
+            $savedPoint -ne $(if ($Blocks -eq 'Sub') {'-1 -2 3'} else {'-2 -1 -3'}) -or
+            $readPoint -ne $(if ($Blocks -eq 'Sub') {'2 1 -3'} else {'1 2 3'}) -or
+            (@($lathe.X,$lathe.Y,$lathe.Z) -join ' ') -ne '1 2 3'))) {
         throw "Unexpected holder position $path"
     }
     if ($HolderPoses) {
@@ -263,6 +348,8 @@ if ($Blocks) {
             File = $path
         }
         if ($ProbeFixed) { $pose.FixedReport = $fixedReport }
+        if ($ImageStages) { $pose.ImageStages = $stages }
+        if ($HolderStages) { $pose.HolderStages = $holderStates }
         if ($MeasureAngles) {
             $pose.Requested = @($Initial, $Design)
             $pose.Assigned = $assignedAngles

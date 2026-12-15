@@ -1,0 +1,45 @@
+{
+  "template": "Type A (X2 - Y)",
+  "reference": "type-a-control.json",
+  "manifestSha256": "216f5b201474d4660f3b2452bf9c72493904994241c062a8a0ca1cb3bac228d5",
+  "designDeg": 0,
+  "anchors": {
+    "F0": {"nodeId": "/Items/3", "snapIndex": 0, "parentId": "AxisX1", "groupSnapIndex": 8},
+    "F1": {"nodeId": "/Items/3", "snapIndex": 1, "parentId": "AxisX1", "groupSnapIndex": 9},
+    "F3": {"nodeId": "/Items/3", "snapIndex": 3, "parentId": "AxisX1", "groupSnapIndex": 11},
+    "R5": {"nodeId": "/Items/2", "snapIndex": 5, "parentId": "AxisB", "groupSnapIndex": 13}
+  },
+  "fixedInX1Mm": {
+    "F0": [-17.5, -30.25, 52.75],
+    "F1": [-7.5, -30.25, 52.75],
+    "F3": [-17.5, -20.25, 52.75]
+  },
+  "steps": [
+    {
+      "x1Mm": 0, "y1Mm": 0, "bDeg": 45.25,
+      "r5FromF0InX1Mm": [80, 11.305279264267, -1.537331118994]
+    },
+    {
+      "x1Mm": 25.5, "y1Mm": 0, "bDeg": 45.25,
+      "fixedDeltaInBaseMm": [25.5, 0, 0],
+      "r5DeltaInBaseMm": [25.5, 0, 0],
+      "r5FromF0InX1Mm": [80, 11.305279264267, -1.537331118994]
+    },
+    {
+      "x1Mm": 25.5, "y1Mm": 32, "bDeg": 45.25,
+      "fixedDeltaInBaseMm": [0, 32, 0],
+      "r5DeltaInBaseMm": [0, 32, 0],
+      "r5FromF0InX1Mm": [80, 11.305279264267, -1.537331118994]
+    },
+    {
+      "x1Mm": 25.5, "y1Mm": 32, "bDeg": 52,
+      "fixedDeltaInBaseMm": [0, 0, 0],
+      "r5DeltaInX1Mm": [0, -1.626072377742, 0.647789046117],
+      "r5ChordMm": 1.750354828577,
+      "r5FromF0InX1Mm": [80, 9.679206886526, -0.889542072878]
+    }
+  ],
+  "camVerified": false,
+  "motionChecked": false,
+  "chChecked": false
+}

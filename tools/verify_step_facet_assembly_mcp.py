@@ -14,6 +14,7 @@ from verify_reference_points import ZERO, add, sub, translation
 from verify_step_facet_layout_mcp import IDENTITY, TREE, equal, requests, verify_files
 from verify_step_facet_package_mcp import CREATE, MANIFEST, call, check_package, digest, occurrence_ids
 from verify_step_facets_mcp import synthetic_distinct
+from verify_step_geometry_mcp import inventory, unchanged
 from verify_step_import_mcp import stdio_session
 
 
@@ -60,7 +61,21 @@ def inspect_draft(report, temp, routes, parts, images, pairs):
             equal(row.findtext(side + "/WithChildren"), "False", "child flag")
 
 
-def verify(server, installation, cam, root, pair_server):
+def check_pair_errors(send, args, temp):
+    # json.dumps in stdio_session emits ASCII escapes even for isolated UTF-16 surrogates.
+    before = inventory(temp)
+    for pair, error in (
+        ({"node1": "AxisZ", "node2": "\ud800"}, "COLLISION_NODE_UNKNOWN"),
+        ({"node1": "\udc00", "node2": "AxisX"}, "COLLISION_NODE_UNKNOWN"),
+        ({"node1": "AxisZ", "\ud800": "AxisX"}, "COLLISION_PAIRS_FORMAT"),
+        ({"node1": "\U00010000", "node2": "\U00010000"}, "COLLISION_PAIR_SAME_NODE"),
+        ({"node1": "AxisZ", "node2": "UnknownAxis"}, "COLLISION_NODE_UNKNOWN"),
+    ):
+        call(send, WRITE, dict(args, collisionPairs=[pair]), error)
+        unchanged(temp, before)
+
+
+def verify(server, installation, cam, root, pair_server, pair_errors=False):
     os.environ["MM_CAM_EXE"] = str(cam)
     work, temp = root / "input", root / "temp"
     work.mkdir()
@@ -90,6 +105,11 @@ def verify(server, installation, cam, root, pair_server):
         if pair_server:
             # Distinct process, no merged sources. Only this synthetic request opts into an exception.
             other = stack.enter_context(stdio_session(pair_server, installation, work, temp))
+            if pair_errors:
+                check_pair_errors(other, args, temp)
+                inspect_draft(call(other, WRITE, args), temp, routes, parts, images, [])
+                verify_files(manifest, data, doc, images, PIN)
+                print("Five pair errors left the temporary folder unchanged, default draft verified")
             pairs = [dict(node1="AxisZ", node2="AxisX")]
             inspect_draft(call(other, WRITE, dict(args, collisionPairs=pairs)), temp, routes, parts, images, pairs)
             verify_files(manifest, data, doc, images, PIN)
@@ -104,8 +124,11 @@ if __name__ == "__main__":
     parser.add_argument("machine_maker", type=Path)
     parser.add_argument("cam", type=Path)
     parser.add_argument("--pair-server", type=Path)
+    parser.add_argument("--pair-errors", action="store_true", help="Check UTF-16 diagnostics and session recovery")
     args = parser.parse_args()
+    if args.pair_errors and not args.pair_server:
+        parser.error("--pair-errors requires --pair-server")
     with TemporaryDirectory(prefix="mm09-package-write-") as directory:
         verify(args.server.resolve(strict=True), args.machine_maker.resolve(strict=True),
                args.cam.resolve(strict=True), Path(directory).resolve(),
-               args.pair_server.resolve(strict=True) if args.pair_server else None)
+               args.pair_server.resolve(strict=True) if args.pair_server else None, args.pair_errors)
