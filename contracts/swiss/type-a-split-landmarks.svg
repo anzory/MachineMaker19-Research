@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="456" viewBox="0 0 1200 456" role="img" aria-labelledby="title description">
+<title id="title">Swiss Type A. Четыре точки для измерений при B = 0°</title>
+<desc id="description">На наружном торце X1 точка U справа, V сверху, W снизу. На наружном торце B точка P посередине торца выступа. На виде сверху точки V и W совпадают в проекции. Для измерения нужны пространственные расстояния.</desc>
+<g font-family="Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="456" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="62" fill="#152f46" stroke="none" stroke-width="2"/>
+<text x="28" y="40" text-anchor="start" font-size="26" font-weight="700" fill="white">Swiss Type A   /   Точки на наружных кромках</text>
+<text x="1172" y="39" text-anchor="end" font-size="20" font-weight="400" fill="#d7e8f6">B = 0°     •     X1     •     мм</text>
+<path d="M378,82 L378,392" stroke="#b6c8d6" stroke-width="1.5"/>
+<path d="M792,82 L792,392" stroke="#b6c8d6" stroke-width="1.5"/>
+<text x="189" y="103" text-anchor="middle" font-size="21" font-weight="700" fill="#152f46">Неподвижная щека</text>
+<text x="189" y="129" text-anchor="middle" font-size="17" font-weight="400" fill="#48637a">X = 2,25</text>
+<text x="585" y="103" text-anchor="middle" font-size="21" font-weight="700" fill="#152f46">Поворотная половина</text>
+<text x="585" y="129" text-anchor="middle" font-size="17" font-weight="400" fill="#48637a">X = 22,75</text>
+<text x="996" y="103" text-anchor="middle" font-size="21" font-weight="700" fill="#152f46">Вид со стороны +Z</text>
+<text x="996" y="129" text-anchor="middle" font-size="17" font-weight="400" fill="#48637a">+X вправо, +Y вверх</text>
+<path d="M82.8,317.273 L83.624,335.486 L94.319,347.681 L106.514,358.376 L124.727,359.2 L140.91,359.2 L155.419,359.2 L168.94,359.2 L182,359.2 L195.06,359.2 L208.581,359.2 L223.09,359.2 L239.273,359.2 L257.486,358.376 L269.681,347.681 L280.376,335.486 L281.2,317.273 L281.2,301.09 L281.2,286.581 L281.2,273.06 L281.2,260 L281.2,246.94 L281.2,233.419 L281.2,218.91 L281.2,202.727 L280.376,184.514 L269.681,172.319 L257.486,161.624 L239.273,160.8 L223.09,160.8 L208.581,160.8 L195.06,160.8 L182,160.8 L168.94,160.8 L155.419,160.8 L140.91,160.8 L124.727,160.8 L106.514,161.624 L94.319,172.319 L83.624,184.514 L82.8,202.727 L82.8,218.91 L82.8,233.419 L82.8,246.94 L82.8,260 L82.8,273.06 L82.8,286.581 L82.8,301.09 Z M144.8,260 L145.118,255.144 L146.068,250.372 L147.632,245.764 L149.784,241.4 L152.487,237.354 L155.696,233.696 L159.354,230.487 L163.4,227.784 L167.764,225.632 L172.372,224.068 L177.144,223.118 L182,222.8 L186.856,223.118 L191.628,224.068 L196.236,225.632 L200.6,227.784 L204.646,230.487 L208.304,233.696 L211.513,237.354 L214.216,241.4 L216.368,245.764 L217.932,250.372 L218.882,255.144 L219.2,260 L218.882,264.856 L217.932,269.628 L216.368,274.236 L214.216,278.6 L211.513,282.646 L208.304,286.304 L204.646,289.513 L200.6,292.216 L196.236,294.368 L191.628,295.932 L186.856,296.882 L182,297.2 L177.144,296.882 L172.372,295.932 L167.764,294.368 L163.4,292.216 L159.354,289.513 L155.696,286.304 L152.487,282.646 L149.784,278.6 L147.632,274.236 L146.068,269.628 L145.118,264.856 Z" fill="#ffda91" fill-rule="evenodd" stroke="#884600" stroke-width="2"/>
+<path d="M63,260 L294,260" stroke="#48637a" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M182,144 L182,377" stroke="#48637a" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M449,260 L449.796,272.139 L452.169,284.07 L456.079,295.59 L461.46,306.5 L468.218,316.615 L476.239,325.761 L485.385,333.782 L495.5,340.54 L506.41,345.921 L517.93,349.831 L529.861,352.204 L542,353 L554.644,356.039 L566.912,352.972 L579.234,349.891 L592.049,346.688 L605.867,343.233 L621.36,339.36 L639.51,334.822 L661.901,329.225 L691.35,321.863 L733.525,311.319 L740.4,286.12 L740.4,260 L740.4,233.88 L733.525,208.681 L691.35,198.137 L661.901,190.775 L639.51,185.178 L621.36,180.64 L605.867,176.767 L592.049,173.312 L579.234,170.109 L566.912,167.028 L554.644,163.961 L542,160.8 L529.861,167.796 L517.93,170.169 L506.41,174.079 L495.5,179.46 L485.385,186.218 L476.239,194.239 L468.218,203.385 L461.46,213.5 L456.079,224.41 L452.169,235.93 L449.796,247.861 Z M504.8,260 L505.118,255.144 L506.068,250.372 L507.632,245.764 L509.784,241.4 L512.487,237.354 L515.696,233.696 L519.354,230.487 L523.4,227.784 L527.764,225.632 L532.372,224.068 L537.144,223.118 L542,222.8 L546.856,223.118 L551.628,224.068 L556.236,225.632 L560.6,227.784 L564.646,230.487 L568.304,233.696 L571.513,237.354 L574.216,241.4 L576.368,245.764 L577.932,250.372 L578.882,255.144 L579.2,260 L578.882,264.856 L577.932,269.628 L576.368,274.236 L574.216,278.6 L571.513,282.646 L568.304,286.304 L564.646,289.513 L560.6,292.216 L556.236,294.368 L551.628,295.932 L546.856,296.882 L542,297.2 L537.144,296.882 L532.372,295.932 L527.764,294.368 L523.4,292.216 L519.354,289.513 L515.696,286.304 L512.487,282.646 L509.784,278.6 L507.632,274.236 L506.068,269.628 L505.118,264.856 Z" fill="#9fd3f7" fill-rule="evenodd" stroke="#1465a4" stroke-width="2"/>
+<path d="M423,260 L753,260" stroke="#48637a" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M542,144 L542,377" stroke="#48637a" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="281.2" cy="260" r="6" fill="#884600" stroke="white" stroke-width="2"/>
+<text x="303.2" y="267" text-anchor="middle" font-size="21" font-weight="700" fill="#884600">U</text>
+<circle cx="182" cy="160.8" r="6" fill="#884600" stroke="white" stroke-width="2"/>
+<text x="200" y="151.8" text-anchor="middle" font-size="21" font-weight="700" fill="#884600">V</text>
+<circle cx="182" cy="359.2" r="6" fill="#884600" stroke="white" stroke-width="2"/>
+<text x="204" y="383.2" text-anchor="middle" font-size="21" font-weight="700" fill="#884600">W</text>
+<circle cx="740.4" cy="260" r="6" fill="#1465a4" stroke="white" stroke-width="2"/>
+<text x="761.4" y="267" text-anchor="middle" font-size="21" font-weight="700" fill="#1465a4">P</text>
+<rect x="948.75" y="225" width="50" height="160" fill="#ffda91" stroke="#884600" stroke-width="2"/>
+<rect x="1001.25" y="145" width="50" height="235" fill="#9fd3f7" stroke="#1465a4" stroke-width="2"/>
+<path d="M948.75,275 L1051.25,275" stroke="#48637a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M948.75,335 L1051.25,335" stroke="#48637a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M931,305 L1068,305" stroke="#48637a" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="948.75" cy="225" r="6" fill="#884600" stroke="white" stroke-width="2"/>
+<text x="927.75" y="231" text-anchor="middle" font-size="21" font-weight="700" fill="#884600">U</text>
+<circle cx="948.75" cy="305" r="6" fill="#884600" stroke="white" stroke-width="2"/>
+<text x="911.75" y="312" text-anchor="middle" font-size="21" font-weight="700" fill="#884600">V, W</text>
+<circle cx="1051.25" cy="145" r="6" fill="#1465a4" stroke="white" stroke-width="2"/>
+<text x="1073.25" y="153" text-anchor="middle" font-size="21" font-weight="700" fill="#1465a4">P</text>
+<rect x="0" y="405" width="1200" height="51" fill="#eff5fa" stroke="none" stroke-width="2"/>
+<text x="396" y="437" text-anchor="middle" font-size="18" font-weight="400" fill="#48637a">Оба торца показаны отдельно со стороны +X.  +Y вправо, +Z вверх.</text>
+<text x="996" y="437" text-anchor="middle" font-size="18" font-weight="700" fill="#006d67">Между внешними торцами 20,5 мм</text>
+</g>
+</svg>

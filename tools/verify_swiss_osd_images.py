@@ -23,6 +23,33 @@ CASES = (
 )
 
 
+def check_schema(schemas):
+    keys = {"path", "manifestSha256", "setup", "assemblyToX1", "bindings"}
+    schema = schemas[TOOL]
+    properties = schema["properties"]
+    preview = schemas["preview_swiss_osd_package"]["properties"]
+    # Each revision appended one optional argument. Ignore JSON property order.
+    history = ("groupByBranch", "rebaseTranslations", "rebaseOrientations",
+               "holderSnaps", "checkSeparation", "swissHeadAnglesDeg")
+    options = set(properties) - keys
+    require(set(schema["required"]) == keys and keys <= set(properties)
+            and options == set(history[:len(options)]), "Unexpected image tool arguments")
+    for key in keys:
+        compare(preview[key].get("type"), properties[key].get("type"), key)
+    for key in options:
+        field = properties[key]
+        if key == "holderSnaps":
+            compare(preview[key].get("type"), field.get("type"), key)
+            require(field.get("default", False) is None, "holderSnaps must default to null")
+        elif key == "swissHeadAnglesDeg":
+            require(field.get("type") in (["array", "null"], ["null", "array"])
+                    and field.get("items", {}).get("type") == "number"
+                    and field.get("default", False) is None, "Unexpected swissHeadAnglesDeg schema")
+        else:
+            compare("boolean", field.get("type"), key)
+            require(field.get("default") is False, f"{key} must default to false")
+
+
 def verify(server, root):
     scratch = root / "scratch"
     scratch.mkdir()
@@ -57,17 +84,7 @@ def verify(server, root):
     previous_dirs = set(scratch.iterdir())
     with stdio_session(server, absent, root, scratch) as send:
         schemas = {tool["name"]: tool["inputSchema"] for tool in send("tools/list", {})["tools"]}
-        keys = {"path", "manifestSha256", "setup", "assemblyToX1", "bindings"}
-        schema = schemas[TOOL]
-        options = set(schema["properties"]) - keys
-        require(set(schema["required"]) == keys and keys <= set(schema["properties"])
-                and options in (set(), {"groupByBranch"}, {"groupByBranch", "rebaseTranslations"}),
-                "Unexpected image tool arguments")
-        for key in options:
-            compare("boolean", schema["properties"][key]["type"])
-        for key in keys:
-            compare(schemas["preview_swiss_osd_package"]["properties"][key].get("type"),
-                    schema["properties"][key].get("type"))
+        check_schema(schemas)
         result = call(send, TOOL, path=str(manifest), manifestSha256=pin, bindings=bindings[::-1],
                       setup=setup(45.25, 12.5, center=[12.5, -25.25, 37.75]),
                       assemblyToX1=dict(frame="X1", units="mm", matrixRowMajor=ASSEMBLY_TO_X1))

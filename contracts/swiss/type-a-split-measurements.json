@@ -1,0 +1,10 @@
+{
+  "xmlSha256": "f41a000b8cec0da2307e2ae723a8fd3c4dea393b04b1929e7e9f5106a3ec79ad",
+  "units": "mm",
+  "toleranceMm": null,
+  "steps": [
+    { "bDeg": 0, "PU": null, "PV": null, "PW": null },
+    { "bDeg": 45.25, "PU": null, "PV": null, "PW": null },
+    { "bDeg": 90, "PU": null, "PV": null, "PW": null }
+  ]
+}

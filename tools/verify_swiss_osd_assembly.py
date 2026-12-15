@@ -65,8 +65,8 @@ def check_comparison(audit, differences, label, count=10):
                  differences=differences), audit["imageComparison"], label)
 
 
-def check_handoff(send, assembly, *, legacy=False):
-    """Use only the synthetic receipts whose directory, inventory and XML have already been checked."""
+def expected_handoff(assembly):
+    """Derive pins from a synthetic receipt. File and XML verification are separate checks."""
     paths = image_schema_paths(assembly["skeleton"]["kinematicChains"])
     hashes = {item["path"]: item["sha256"] for item in assembly["inventory"]["files"]}
     required, images = [], []
@@ -78,14 +78,19 @@ def check_handoff(send, assembly, *, legacy=False):
                            schemaIndex=0 if path else None))
         if row["status"] == "ok":
             required.append(parent)
-    expected = dict(path=assembly["xmlPath"], sourceSha256=hashes[assembly["id"] + ".xml"],
-                    requiredBodies=required, expectedImages=images) if required else None
+    return dict(path=assembly["xmlPath"], sourceSha256=hashes[assembly["id"] + ".xml"],
+                requiredBodies=required, expectedImages=images) if required else None
+
+
+def check_handoff(send, assembly, *, legacy=False):
+    expected = expected_handoff(assembly)
     arguments = expected if legacy and "auditArguments" not in assembly else assembly["auditArguments"]
     compare(expected, arguments, "Assembly audit arguments")
     if arguments is None:
         return None
     audit = call(send, "audit_machine_files", **arguments)
-    check_comparison(audit, [], "Assembly image pins", len(images))
+    check_comparison(audit, [], "Assembly image pins", len(expected["expectedImages"]))
+    required = expected["requiredBodies"]
     compare([dict(id=parent, status="ch_required", linkCount=1) for parent in required],
             audit["requiredBodies"], "Suggested bodies")
     compare(False, audit["complete"], "OSD-only audit")

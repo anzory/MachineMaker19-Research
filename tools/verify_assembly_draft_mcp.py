@@ -182,8 +182,8 @@ def verify(server, installation, cam, version, dest, sample):
         with patch.dict(os.environ, MM_CAM_EXE=str(cam)), stdio_session(server, installation, root, scratch) as send:
             schema, = [t["inputSchema"] for t in send("tools/list", {})["tools"] if t["name"] == CREATE]
             required = {"path", "layout", "referencePoints", "assemblyPoses"}
-            if (set(schema["required"]) != required
-                    or set(schema["properties"]) != required | {"allowEmptyAxes", "fixedNodeIds", "card"}):
+            optional = {"allowEmptyAxes", "fixedNodeIds", "card", "collisionPairs"}
+            if set(schema["required"]) != required or set(schema["properties"]) != required | optional:
                 raise ValueError("Unexpected assembly draft schema")
             for key, source in sources.items():
                 kind, unit = key

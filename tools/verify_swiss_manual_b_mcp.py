@@ -12,6 +12,8 @@ from verify_swiss_sockets import CASES, verify as predict_sockets
 
 FIXTURES = Path(__file__).resolve().parents[1] / "contracts" / "swiss"
 TOOL = "preview_swiss_manual_b"
+# Keep this an int so json.dumps sends the exact decimal digits to the server.
+LOSSY_INTEGER = 2**53 + 1
 CENTER = [12.5, -25.25, 37.75]
 POSE_KEYS = {"axisB": "AxisB", "lathe7": "Lathe7", "axial11": "Axial11"}
 IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
@@ -135,6 +137,35 @@ def verify_negative_angle(send):
             raise ValueError(f"Different nine-place X1 values: {actual!r} vs {expected!r}")
 
 
+def check_error(result, code, request):
+    diagnostics = "\n".join(item.get("text", "") for item in result["content"])
+    if result.get("isError") is not True or not re.search(rf"\b{code}\b", diagnostics):
+        raise ValueError(f"{request!r}: expected {code}, received {result!r}")
+
+
+def verify_precision(send):
+    value = setup(45.25, 12.5)
+    dimensions = [dict(value, thicknessMm=LOSSY_INTEGER)]
+    for axis in range(3):
+        center = list(value["centerInX1Mm"])
+        center[axis] = LOSSY_INTEGER
+        dimensions.append(dict(value, centerInX1Mm=center))
+    for request in dimensions:
+        check_error(invoke(send, request), "SWISS_DIMENSION_PRECISION", request)
+
+    positions = dict(lathe7=[1, 2, 3], axial11=[4, 5, 6])
+    for holder in positions:
+        for axis in range(3):
+            point = list(positions[holder])
+            point[axis] = LOSSY_INTEGER
+            request = dict(value, holderPositionsMm=positions | {holder: point})
+            check_error(invoke(send, request), "SWISS_HOLDER_PRECISION", request)
+    result = preview(send, dict(value, holderPositionsMm=positions), "after precision errors")
+    if "xmlPrecisionErrors" in result:
+        raise ValueError("Unexpected XML warning for exact dimensions and holder positions")
+    check_number(result["lathe7"][3], 3, "lathe7 X in X1")
+
+
 def verify_errors(send):
     valid = setup(45, 0)
     format_cases = [
@@ -149,10 +180,15 @@ def verify_errors(send):
     ]
     for code, cases in (("SWISS_B_FORMAT", format_cases), ("SWISS_B_RANGE", range_cases)):
         for value in cases:
-            result = invoke(send, value)
-            diagnostics = "\n".join(item.get("text", "") for item in result["content"])
-            if result.get("isError") is not True or not re.search(rf"\b{code}\b", diagnostics):
-                raise ValueError(f"{value!r}: expected {code}, received {result!r}")
+            check_error(invoke(send, value), code, value)
+
+
+def check_schema(schema):
+    properties = schema["properties"]
+    if set(properties) not in ({"setup"}, {"setup", "basePose"}) or schema["required"] != ["setup"]:
+        raise ValueError("Unexpected Swiss input schema")
+    if "basePose" in properties and properties["basePose"].get("default", False) is not None:
+        raise ValueError("basePose must default to null")
 
 
 def main():
@@ -161,13 +197,12 @@ def main():
     args = parser.parse_args()
     with TemporaryDirectory() as temp, stdio_session(args.server, Path(temp) / "absent") as send:
         tool, = [t for t in send("tools/list", {})["tools"] if t["name"] == TOOL]
-        schema = tool["inputSchema"]
-        if set(schema["properties"]) != {"setup"} or schema["required"] != ["setup"]:
-            raise ValueError("Unexpected Swiss input schema")
+        check_schema(tool["inputSchema"])
         zero_pose = verify_reference(send, FIXTURES / "v19")
         verify_reference(send, FIXTURES / "v20")
         verify_other_poses(send, zero_pose)
         verify_negative_angle(send)
+        verify_precision(send)
         verify_errors(send)
         recovered = preview(send, setup(90, 90), "after errors")
         check_matrix(recovered["axial11"], zero_pose["Axial11"], "equal angles after errors")

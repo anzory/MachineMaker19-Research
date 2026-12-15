@@ -37,7 +37,7 @@
 
 Добавьте те же `holderSnaps` в копию `imageArguments` и вызовите `create_swiss_osd_images`. В `holderSelection.imageSnaps` ожидаются `lathe7 = {"parentId":"AxisX1","index":8}` и `axial11 = {"parentId":"AxisB","index":8}`. Хеши обеих моделей останутся прежними.
 
-Если `holderSelection.setup` задан и отклонения `localization.xmlCandidate.deltaInX1Mm` укладываются в ваш допуск, передайте этот `setup` в `preview_swiss_manual_b`. Начала гнёзд в столбце переноса обеих матриц должны совпасть с выбранными точками. При `setup=null` и `assemblyArguments=null` готовых параметров для записи нет.
+Если `holderSelection.setup` задан и отклонения `localization.xmlCandidate.deltaInX1Mm` укладываются в ваш допуск, передайте этот `setup` в `preview_swiss_manual_b`. Начала гнёзд в столбце переноса обеих матриц должны совпасть с выбранными точками. Перед сборкой проверьте `holderSelection.assemblyArguments`. При `null` готовых параметров для записи нет. При потере точности углов, центра B или толщины сборка остановится, даже если `holderSelection.setup` заполнено. Их коды перечислены в `xmlPrecisionErrors` на верхнем уровне ответа. После изменения исходных значений повторите выбор точек.
 
 Для отдельной сборки с выбранными гнёздами возьмите копию `holderSelection.assemblyArguments` из ответа `create_swiss_osd_images`. В ней уже есть путь к исходному манифесту, его SHA-256, привязки деталей, поза сборки, флаги группировки и новые координаты гнёзд в `setup`.
 

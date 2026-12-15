@@ -3,14 +3,13 @@ import argparse
 import json
 import os
 from pathlib import Path
-import re
 import struct
 from tempfile import TemporaryDirectory
 
 from swiss_facet_inputs import DIMENSIONS
 from swiss_holder_reference import POSITIONS, holder_frames
 from verify_exchange import stdio_session
-from verify_swiss_manual_b_mcp import check_matrix, check_number, preview, setup
+from verify_swiss_manual_b_mcp import LOSSY_INTEGER, check_error, check_matrix, check_number, preview, setup
 
 
 TOOL = "localize_swiss_holders"
@@ -148,6 +147,23 @@ def verify_version(send, version):
                 origins(frames(version, value, positions)), positions, xml, changed=True)
 
 
+def verify_precision(send):
+    value = setup(0, 0, center=[0, 0, 0])
+    points = dict(frame="X1", units="mm", lathe7=[3, -1, -2], axial11=[-5, -4, -6])
+    for holder in HOLDERS:
+        for axis in range(3):
+            point = list(points[holder])
+            point[axis] = LOSSY_INTEGER
+            request = points | {holder: point}
+            check_error(invoke(send, value, request), "SWISS_HOLDER_PRECISION", request)
+    result = invoke(send, value, points)
+    if result.get("isError", False):
+        raise ValueError(f"Localization failed after precision errors: {result['content']}")
+    body = json.loads(result["content"][0]["text"])
+    check_pair(body["holderPositionsMm"], dict(lathe7=[1, 2, 3], axial11=[4, 5, 6]), "local")
+    check_pair(body["reconstructedInX1Mm"], points, "reconstructed")
+
+
 def verify_errors(send):
     value = setup(45, 0)
     points = dict(ZERO, frame="X1", units="mm")
@@ -162,10 +178,7 @@ def verify_errors(send):
     cases = [("SWISS_B_FORMAT", dict(value, holderPositionsMm=ZERO), points)]
     cases.extend(("SWISS_HOLDER_FORMAT", value, invalid) for invalid in invalid_points)
     for code, request_setup, request_points in cases:
-        result = invoke(send, request_setup, request_points)
-        diagnostics = "\n".join(item.get("text", "") for item in result["content"])
-        if result.get("isError") is not True or not re.search(rf"\b{code}\b", diagnostics):
-            raise ValueError(f"{request_setup!r}, {request_points!r}: expected {code}, received {result!r}")
+        check_error(invoke(send, request_setup, request_points), code, (request_setup, request_points))
 
 
 def main():
@@ -184,6 +197,7 @@ def main():
                         or set(schema["required"]) != {"setup", "points"}
                         or tool["annotations"]["readOnlyHint"] is not True):
                     raise ValueError("Unexpected Swiss holder localization input schema or annotation")
+                verify_precision(send)
                 verify_errors(send)
                 for version in VERSIONS:
                     verify_version(send, version)
